@@ -550,7 +550,7 @@ article img {
   }
 
   th {
-    @apply uppercase text-left;
+    @apply text-left;
   }
 
   .table-wrapper {
