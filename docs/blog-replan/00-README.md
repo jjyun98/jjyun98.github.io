@@ -13,6 +13,7 @@
 | 데이터 마이닝 | 14 | **18** | ISLR 2~13장 전체. 딥러닝 2편, 생존 1편, PCR·PLS·고차원 1편 신규. BART, 행렬 완성, Tukey·Scheffé, 재표집 FDR 등 추가 |
 | 시계열 | 10 | 10 | 중복 표 제거, KPSS와 비승법 모형 추가, 자료 URL 고정 |
 | 수리통계학 | 0 | **14** | 신규(D3). Hogg 1~11장, 모든 R 블록 실행 확인. 주요 정리 증명 보강, Excalidraw 개념도 12장(`_tmp/excal/ms_figs.py`) |
+| 회귀분석 | 0 | **15** | 신규(D3). 김충락·강근석 2판, KOCW 회귀분석 I·II. 주요 결과 증명, 모든 R 블록 기본 R로 실행 확인 |
 | 실험계획법 | 10 | 10 | EMS 규칙 충돌 해결, 3수준과 2단분할 보강, 그림 추가 |
 | 생명과학통계 | 12 | **13** | SAS 실제 출력, 진단 평가 분리, ANCOVA 순서 변경, 오류 수정 |
 | 선형대수 | 8 | 8 | 코드를 개념 옆으로, 비교 표, 통계에서의 쓰임 추가 |
@@ -38,6 +39,7 @@
 | [11-data-visualization.md](11-data-visualization.md) | 데이터 시각화 12편 설계 | DV 작업 |
 | [12-machine-learning.md](12-machine-learning.md) | 기계학습 활용 11편 설계 | ML 작업 |
 | [13-mathematical-statistics.md](13-mathematical-statistics.md) | 수리통계학 14편 설계 (Hogg 8판) | MS 작업 |
+| [14-regression.md](14-regression.md) | 회귀분석 15편 설계 (김충락·강근석 2판, KOCW) | REG 작업 |
 
 ## 3. 작업 순서와 권장 모델
 
@@ -127,7 +129,7 @@ docs/blog-replan/00-README.md, 01-common-frame.md, <시리즈 파일>을 읽고
 |---|---|---|
 | D1 | ISLR 10장 실행 범위 | `torch` 설치를 시도. 안 되면 신경망은 `nnet`과 base R로, CNN·RNN은 원리 계산 + `norun` + ISLR 수치 인용 |
 | D2 | SAS 출력 | 사용자가 SAS OnDemand에서 실행한 결과를 사용. 그 전까지 R 확인값으로 표시. SAS 출력을 만들어 쓰지 않음 |
-| D3 | 새 주제(수리통계, 회귀, 금융) | 수리통계는 사용자 요청으로 진행(2026-11-22): Hogg·McKean·Craig 8판 기반 14편, 계획은 [13-mathematical-statistics.md](13-mathematical-statistics.md). 회귀, 금융은 재논의 |
+| D3 | 새 주제(수리통계, 회귀, 금융) | 수리통계는 사용자 요청으로 진행(2026-11-22): Hogg·McKean·Craig 8판 기반 14편, 계획은 [13-mathematical-statistics.md](13-mathematical-statistics.md). 회귀분석도 사용자 요청으로 진행(2026-11-29): 15편, [14-regression.md](14-regression.md). 금융은 재논의 |
 | D4 | R4DS 신규 7편 | 포함하되 가장 뒤로. 전부 또는 일부 빼도 다른 작업에 영향 없음 |
 | D5 | 시계열 교재명 | 사용자가 가진 책의 정확한 제목으로 통일. 확인 전까지 그대로 |
 | D6 | 교재 목차 (생명과학통계, 선형대수, 시계열) | 강의 자료로 대조. 목차를 주면 대조표 추가 |
@@ -179,9 +181,12 @@ docs/blog-replan/00-README.md, 01-common-frame.md, <시리즈 파일>을 읽고
 | 데이터 시각화 | 12편 | 완료 | `11-data-visualization.md`. 신규, 사용자 검토 완료(2026-11-14) |
 | 기계학습 활용 | 11편 | 완료 | `12-machine-learning.md`. 신규, 사용자 검토 완료(2026-11-14) |
 | 데이터 분석 환경 | 7편 | 완료 | `seriesOrder`는 linux 1, wsl2 2, air-gapped 3, data-naming-standards 4, portable-bat-uv 5, parquet-compression-sorting 6, crlf 7. 기존 4편 사용자 검토 완료(2026-11-14). linux, wsl2, crlf 3편 추가와 그림 6장(2026-11-16~21) |
+| 회귀분석 | 15편 | 검토 | `14-regression.md`. 신규. KOCW 강의계획서 주차대로 I 7편, II 8편. 15편 모두 R 실행 에러 0, 출력은 로그에서 옮김. 교재 목차 직접 대조는 못 함 (2026-11-29) |
 | 마무리 | 단독 글, About, 링크 | 진행 | beauty의 세 문제는 이미 해결되어 있었다. air-gapped 인코딩 코드 실행 확인. `dm-linear-regression` 고영향점 기준을 평균의 2배로 명시. 시계열 비계절 연산자를 소문자 $\phi(B)$, $\theta(B)$로 통일(ts-06, ts-07, la-eigen). About(D9)·D5·D10은 사용자 결정 대기 (2026-11-22) |
 
 ## 8. 계획과 달라진 점
+
+- 2026-11-29: 회귀분석 시리즈 작성 중 `_tmp/r4ds`의 renv 라이브러리가 가리키는 패키지 캐시(`~/Library/Caches/org.R-project.R/R/renv/cache`)가 비어 tidyverse 등을 불러올 수 없었다. 회귀분석 글은 기본 R과 함께 설치되는 패키지(MASS, survival, splines, KernSmooth)만 쓰고, `run_md.R`에서 renv와 ggplot2를 끈 사본(`_tmp/r4ds/run_md_base.R`)으로 실행했다. 글의 ```text AUTO 블록을 실행 출력으로 채우는 `_tmp/r4ds/fill_auto.py`도 함께 두었다(그림은 base 그래픽, cairo 장치에 AppleGothic 글꼴). 다른 시리즈의 R 코드를 다시 실행하려면 `renv::restore()`가 필요하다. `car`, `robustbase`, `quantreg`, `glmnet`이 없어 VIF, LAD, 라쏘는 직접 구현했다.
 
 - 2026-11-22: 검토 대기 글 중 R 코드가 있는 67편(torch를 쓰는 `dm-neural-network`, `dm-deep-learning` 제외)을 글 사본에서 다시 실행해 모두 에러 0을 확인했다. 저장소의 그림은 바꾸지 않았다.
 
