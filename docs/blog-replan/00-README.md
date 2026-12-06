@@ -59,7 +59,7 @@
 | 10 | **LA-1~4** | 선형대수 | Sonnet high |
 | 11 | **MI-1~7** | 미시경제학 | Sonnet high |
 | 12 | **R4-1~3** | R4DS | Sonnet medium~high |
-| 13 | 마무리 | 단독 글, About, 시리즈 간 링크 점검 | Sonnet medium |
+| 13 | 마무리 | 단독 글, About, 시리즈 간 링크 점검 | Sonnet medium. 전체 점검(2026-12-05): 빌드·내부 링크·KaTeX 오류 0. 조사 앞에서 닫히지 않던 굵은 글씨 18곳 수정(괄호·수식 뒤 `**` 다음에 조사가 오면 CommonMark가 강조로 보지 않음, 조사를 강조 안으로 옮김). 기존 글 16편에 회귀분석·수리통계·확률과정론 역방향 링크, `portable-bat-uv`→uv 링크, API 글 403(호출 제한) 설명, About 데이터 분석 환경 설명, 생존분석 태그 2편. 구조 통일(2026-12-05, 사용자 결정): 단독 글 9편을 `data-env/`, beauty를 `projects/`로 이동(URL 동일), 본문의 다음·이전 글 안내 제거(독립 줄 40곳, 예고 문장과 "다음 글" 링크는 글 이름 링크로), 마무리 절을 `## 정리`로 통일하고 없던 6편에 작성, 참고자료 없던 73편에 교재·강의·공식 문서 추가, 태그 `선형대수`→`수학`·`범주형자료` 삭제(17개), 시리즈 안 발행일 중복 해소 |
 
 **DM을 먼저 하는 이유:** 사용자가 지정한 기준 사례이며, 공백이 가장 크고 다른 시리즈에서 링크할 글이 생긴다.
 
@@ -107,16 +107,18 @@ docs/blog-replan/00-README.md, 01-common-frame.md, <시리즈 파일>을 읽고
 
 | 주제 | 담당 글 (깊이) | 사용 글 (적용) |
 |---|---|---|
-| 최소제곱, 사영 | `la-orthonormal` | `dm-linear-regression`, `ts-02`, `biostat-correlation-regression` |
-| 회귀 진단 | `dm-linear-regression` | `biostat-correlation-regression`, `doe-02` |
-| 로지스틱, 오즈비 | 이론·분류 `dm-logistic-regression`, 임상 해석 `biostat-logistic-regression` | |
-| 포아송, GLM | `biostat-poisson-glm` | `dm-logistic-regression` |
-| 생존분석 | 절차·임상 `biostat-survival-analysis`, 벌점·예측 `dm-survival` | `biostat-sample-size` |
+| 최소제곱, 사영 | 기하 `la-orthonormal`, 추론 `reg-04` | `dm-linear-regression`, `ts-02`, `biostat-correlation-regression` |
+| 회귀 진단 | `dm-linear-regression`, 이론 `reg-03`, `reg-06` | `biostat-correlation-regression`, `doe-02` |
+| 로지스틱, 오즈비 | 이론·분류 `dm-logistic-regression`, 임상 해석 `biostat-logistic-regression`, GLM 유도 `reg-12` | |
+| 포아송, GLM | `biostat-poisson-glm`, 유도 `reg-12`, 로그선형 `reg-13` | `dm-logistic-regression` |
+| 생존분석 | 절차·임상 `biostat-survival-analysis`, 벌점·예측 `dm-survival`, 부분가능도·AFT `reg-15` | `biostat-sample-size` |
 | 다중비교 | 이론 `dm-multiple-testing`, 실험 `doe-02` | `biostat-mean-comparison` |
 | ANOVA | `doe-02`, `doe-03` | `biostat-mean-comparison`, `biostat-ancova` |
 | 분할법, 혼합모형 | `doe-09`, `doe-04` | `biostat-repeated-measures` |
-| PCA, SVD | 수학 `la-svd`, 통계 `dm-pca` | `dm-pcr-pls-high-dim` |
+| PCA, SVD | 수학 `la-svd`, 통계 `dm-pca` | `dm-regularization`(PCR·PLS), `reg-07` |
 | 자기상관 | `ts-05` | `dm-linear-regression`의 오차항 상관 |
+| 능형, 라쏘 | 이론 `reg-11`, 적용 `dm-regularization` | `ml-05` |
+| MCMC, 깁스 | 수렴 원리 `sp-08`, `sp-09`, 베이즈 계산 `ms-14` | |
 | 부트스트랩 | `dm-resampling` | `dm-ensemble` |
 | ROC, AUC | 평가 `biostat-diagnostic-test`, 분류기 `dm-classification` | `dm-svm`, `dm-survival` |
 | 게임의 내쉬균형 | `micro-game-theory` | `micro-monopolistic-competition-oligopoly` |
@@ -180,7 +182,9 @@ docs/blog-replan/00-README.md, 01-common-frame.md, <시리즈 파일>을 읽고
 | 딥러닝 | 12편 | 완료 | `10-deep-learning.md`. 1~9편을 개념 중심으로 다시 쓰고 폴더와 번호를 바꿨으며 10~12편을 새로 썼다. 편끼리 교차 링크 추가(2026-11-14). 사용자 검토 완료(2026-11-14) |
 | 데이터 시각화 | 12편 | 완료 | `11-data-visualization.md`. 신규, 사용자 검토 완료(2026-11-14) |
 | 기계학습 활용 | 11편 | 완료 | `12-machine-learning.md`. 신규, 사용자 검토 완료(2026-11-14) |
-| 데이터 분석 환경 | 7편 | 완료 | `seriesOrder`는 linux 1, wsl2 2, air-gapped 3, data-naming-standards 4, portable-bat-uv 5, parquet-compression-sorting 6, crlf 7. 기존 4편 사용자 검토 완료(2026-11-14). linux, wsl2, crlf 3편 추가와 그림 6장(2026-11-16~21) |
+| 데이터 분석 환경 | 9편 | 완료 | `seriesOrder`는 linux 1, wsl2 2, air-gapped 3, data-naming-standards 4, portable-bat-uv 5, parquet-compression-sorting 6, crlf 7, api-for-data-analysts 8, uv-python-package-manager 9. 기존 4편 사용자 검토 완료(2026-11-14). linux, wsl2, crlf 3편 추가와 그림 6장(2026-11-16~21). API 입문 1편 추가, GitHub API를 curl·Python·R로 실제 호출한 출력. uv 정리 1편 추가, uv 0.13.12로 실행한 출력과 pip 대비 설치 시간 1회 측정(2026-12-03) |
+| 수리통계학 | 14편 | 검토 | `13-mathematical-statistics.md`. 신규(2026-11-22), 증명 보강과 Excalidraw 개념도 12장. 현황판 행은 2026-12-05 점검 때 추가 |
+| 확률과정론 | 12편 | 완료 | 계획 문서 밖에서 작성(커밋 `e7541884`, `c912a92a`, `ab605115`). 측도론·마코프체인 1~7편, MCMC 8~9편, 강화학습 10~12편. 현황판 행은 2026-12-05 점검 때 추가 |
 | 회귀분석 | 15편 | 검토 | `14-regression.md`. 신규. KOCW 강의계획서 주차대로 I 7편, II 8편. 15편 모두 R 실행 에러 0, 출력은 로그에서 옮김. 교재 목차 직접 대조는 못 함 (2026-11-29) |
 | 마무리 | 단독 글, About, 링크 | 진행 | beauty의 세 문제는 이미 해결되어 있었다. air-gapped 인코딩 코드 실행 확인. `dm-linear-regression` 고영향점 기준을 평균의 2배로 명시. 시계열 비계절 연산자를 소문자 $\phi(B)$, $\theta(B)$로 통일(ts-06, ts-07, la-eigen). About(D9)·D5·D10은 사용자 결정 대기 (2026-11-22) |
 
@@ -196,6 +200,8 @@ docs/blog-replan/00-README.md, 01-common-frame.md, <시리즈 파일>을 읽고
 - 2026-11-21: R4-3에서 arrow는 이 환경(Homebrew R, 소스 설치만 가능)에서 빌드가 무거워 설치하지 않았다. Parquet 왕복은 duckdb로 실행하고, arrow 코드는 `norun`으로 두었다. readxl 예시는 패키지에 들어 있는 `deaths.xlsx`를 썼다. quarto는 설치되어 있지 않아 렌더 결과 없이 소스만 넣었다.
 
 작업 중 계획을 바꾸면 날짜, 파일, 이유를 여기에 적는다.
+
+- 2026-12-05: 사용자 결정으로 글 구조를 통일했다. 다음 글 안내 금지, 마무리 절은 `정리`, 참고자료는 전 시리즈(필요한 것만), 태그 20개 이하, 시리즈 안 발행일 중복 금지. 발행일 변경: 수리통계 11-09~11-22, 회귀분석 11-15~11-29(마지막 글이 실제 작성일), 생명과학통계 5~13편 하루씩, `dm-survival` 04-26, `ml-04` 10-01, `r4ds-datetime` 08-20, `r4ds-joins` 08-21, 데이터 분석 환경 9편을 seriesOrder 순서로. 실험계획법 참고자료의 교재명은 확인하지 못해 "학부 실험계획법 강의 교재"와 장 번호로 적었다.
 
 - 2026-11-14: DM 신규 3편. 0번 우선 원칙에 따라 Hitters 비교는 반복 분할과 몬테카를로 SE 대신 ISLR과 같은 분할 하나로 하고 "이 분할에서는"으로 적었다. 이중 하강은 시드 1 곡선과 시드 100개 중앙값, 능선 비교만 그렸다. torch를 쓸 수 있게 되어 Hitters는 `nnet` 대신 ISLR 실습 구조(ReLU 50, 드롭아웃 0.4, RMSprop)로 적합했다.
 

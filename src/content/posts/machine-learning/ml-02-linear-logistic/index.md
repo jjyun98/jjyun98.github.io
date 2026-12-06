@@ -172,7 +172,7 @@ sklearn.linear_model.LogisticRegression().fit(X, df['Survived'])
 
 마지막 행에 주의한다. sklearn의 `LogisticRegression`은 기본값이 `penalty='l2', C=1.0`인 **벌점 로지스틱 회귀**다. 그래서 계수가 R의 `glm(family=binomial)`과 조금 다르다. 순수한 최대가능도 추정을 원하면 `penalty=None`을 준다. 벌점의 의미는 5편에서 다룬다.
 
-## 요약
+## 정리
 
 | 개념 | 핵심 |
 |---|---|

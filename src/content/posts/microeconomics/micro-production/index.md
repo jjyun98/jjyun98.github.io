@@ -177,3 +177,8 @@ $$
 | MP와 AP | MP가 AP 최대점 통과 | $L = 7.5$ |
 | MRTS | $MP_L/MP_K$ | $\sqrt{KL}$에서 $K/L$ |
 | 규모수익 | $F(tL, tK)$ vs $tF$ | $\sqrt{KL}$은 불변 |
+
+## 참고자료
+
+- Pindyck, R. S., Rubinfeld, D. L., 『미시경제학』, 6장.
+- Pindyck·Rubinfeld 『미시경제학』 기반 강의 자료, 6장.

@@ -165,7 +165,7 @@ $$
 
 첫 항이 **힌지 손실**이다. $y_i f(x_i) \ge 1$(마진 바깥 올바른 쪽)이면 손실이 정확히 0이라서, 그런 관측값은 해에 영향을 주지 않는다. 로지스틱 회귀의 손실 $\log(1 + e^{-y_i f(x_i)})$은 모양이 비슷하지만 0이 되지 않는다. 그래서 두 방법은 결과가 비슷한 경우가 많고, 범주가 잘 분리되면 SVM이, 겹침이 크면 로지스틱 회귀가 조금 나은 경향이 있다. 둘째 항은 [Ridge](/posts/dm-regularization)와 같은 벌점이다.
 
-## 요약
+## 정리
 
 | 항목 | 내용 |
 |---|---|
@@ -176,3 +176,8 @@ $$
 | 조율 | `tune()`으로 `cost`, `gamma` 교차검증 |
 | 다범주 | 일대일 또는 일대다 |
 | 관계 | 힌지 손실 + Ridge 벌점, 로지스틱 회귀와 유사 |
+
+## 참고자료
+
+- James, G., Witten, D., Hastie, T., Tibshirani, R. (2023). *An Introduction to Statistical Learning with Applications in R*, 2nd ed., 9장.
+- 이영미, 데이터마이닝 강의, 전북대학교.

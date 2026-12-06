@@ -105,7 +105,7 @@ map_dfr(1:200, \(r) one_rep()) |>
 
 본페로니(0.045)와 홀름(0.05)은 FWER을, BH는 FDR을(0.045) 약속한 0.05 수준으로 통제한다. BH는 거의 매번(0.95) 거짓 양성을 하나 이상 포함하지만 실제 효과의 59%를 찾고, 본페로니와 홀름은 12%만 찾는다. 보정하지 않으면 92%를 찾는 대신 발견의 32%가 거짓이다.
 
-## 요약
+## 정리
 
 | 방법 | 통제 | 기준 | 쓰임 |
 |---|---|---|---|
@@ -113,3 +113,7 @@ map_dfr(1:200, \(r) one_rep()) |>
 | 본페로니 | FWER | $p \le \alpha / m$ | 검정 수가 적고 오류 비용이 클 때 |
 | 홀름 | FWER | 단계적 $\alpha / (m - j + 1)$ | 본페로니의 상위 호환 |
 | BH | FDR | $p_{(j)} \le qj/m$ | 탐색적 대량 검정 |
+
+## 참고자료
+
+- James, G., Witten, D., Hastie, T., Tibshirani, R. (2023). *An Introduction to Statistical Learning with Applications in R*, 2nd ed., 13장.

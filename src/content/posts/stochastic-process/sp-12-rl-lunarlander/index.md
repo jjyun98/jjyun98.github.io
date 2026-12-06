@@ -166,7 +166,7 @@ class Agent:
             self.q_target.load_state_dict(self.q_net.state_dict())
 ```
 
-## 시리즈 정리
+## 정리
 
 이 글로 확률과정론 시리즈를 마친다. 12편의 흐름을 한 표로 정리한다.
 

@@ -159,7 +159,7 @@ R Markdown은 계속 유지되지만 새 기능은 Quarto에 들어간다. 새�
 - 본문에 숫자를 손으로 적어 자료가 바뀐 뒤 코드 결과와 어긋난다. 인라인 코드를 쓴다.
 - `cache: true`를 쓰고 입력 파일이 바뀐 것을 잊는다.
 
-## 요약
+## 정리
 
 | 요소 | 핵심 |
 |---|---|
@@ -174,5 +174,3 @@ R Markdown은 계속 유지되지만 새 기능은 Quarto에 들어간다. 새�
 - [R for Data Science (2e) - Quarto](https://r4ds.hadley.nz/quarto)
 - [R for Data Science (2e) - Quarto formats](https://r4ds.hadley.nz/quarto-formats)
 - [Quarto 공식 문서](https://quarto.org/docs/guide/)
-
-다음 글: [R4DS - 모델링 기초: lm과 broom](/posts/r4ds-modeling)

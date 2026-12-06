@@ -7,6 +7,7 @@
 - 데이터 마이닝 (ISLR, R)
 - 시계열 분석 (조신섭·손영숙·성병찬, R)
 - 수리통계학 (Hogg·McKean·Craig, R)
+- 회귀분석 (김충락·강근석, R)
 - 실험계획법 (R)
 - 생명과학통계 (이재원·박미라·유한나, SAS)
 - 선형대수학 (하길찬, R·Python)
@@ -17,10 +18,15 @@
 - 기계학습 활용 (Python)
 - R for Data Science (R)
 - 데이터 분석 환경 (R·Python·SQL)
+- 프로젝트 기록 (화장품 성분 분석)
 
 ## 글 작성 규칙
 
-- 글 위치: `src/content/posts/<시리즈 폴더>/<slug>/index.md`
+- 글 위치: `src/content/posts/<시리즈 폴더>/<slug>/index.md`. 데이터 분석 환경은 `data-env/`, 프로젝트 기록은 `projects/`. URL은 마지막 폴더 이름(`/posts/<slug>`)이라 폴더를 옮겨도 바뀌지 않는다
+- 글 끝은 `## 정리` → `## 참고자료` 순서. 참고자료에는 실제로 참고한 교재·강의·공식 문서만 적는다
+- 본문에 "다음 글", "이전 글" 같은 앞뒤 글 안내를 넣지 않는다(시리즈 목록이 대신한다). 다른 글은 이름으로 링크한다
+- 태그는 전체 20개 이하로 유지하고, 한두 글에만 붙는 태그는 만들지 않는다
+- `published`는 시리즈 안에서 겹치지 않게 `seriesOrder` 순서로 둔다
 - 문체는 이다체, 그림은 Excalidraw 손그림 스타일 SVG (`./figures/`)
 - R 코드 결과 이미지는 `./images/`에 저장
 - 로고 원본: `src/assets/logo/*.excalidraw`

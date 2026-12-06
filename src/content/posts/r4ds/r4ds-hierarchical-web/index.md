@@ -304,7 +304,7 @@ html |> html_element("table") |> html_table()
 - `html_elements()`로 값을 각각 모아 길이가 맞지 않는다. 반복 단위를 먼저 고르고 `html_element()`를 쓴다.
 - `html_text()`로 공백과 줄바꿈이 그대로 남는다. 화면에 보이는 대로 정리하는 `html_text2()`를 쓴다.
 
-## 요약
+## 정리
 
 | 작업 | 함수 |
 |---|---|
@@ -320,5 +320,3 @@ html |> html_element("table") |> html_table()
 
 - [R for Data Science (2e) - Hierarchical data](https://r4ds.hadley.nz/rectangling)
 - [R for Data Science (2e) - Web scraping](https://r4ds.hadley.nz/webscraping)
-
-다음 글: [R4DS - 함수 작성하기](/posts/r4ds-functions)

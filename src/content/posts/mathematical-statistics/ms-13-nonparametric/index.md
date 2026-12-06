@@ -1,6 +1,6 @@
 ---
 title: '수리통계학 - 비모수 통계와 로버스트 추정'
-published: 2026-11-22
+published: 2026-11-21
 draft: false
 description: '부호검정과 중앙값 추정, 윌콕슨 부호순위 검정과 호지스-레만 추정량, 맨-휘트니-윌콕슨 두 표본 검정, 점근상대효율(피트먼 효율)로 본 순위검정과 t검정의 비교, 크러스컬-월리스 검정, 영향함수와 붕괴점, 후버 M-추정량을 정리한다.'
 series: '수리통계학'
@@ -8,7 +8,7 @@ seriesOrder: 13
 tags: ['통계학', '수학', 'R']
 ---
 
-Hogg·McKean·Craig 『Introduction to Mathematical Statistics』 10장을 정리했다. 지금까지의 추론은 대부분 정규분포를 가정했다. 이 장은 분포의 모양을 거의 가정하지 않는 방법(부호, 순위)과, 이상치가 섞여도 크게 흔들리지 않는 추정량을 다룬다. "정규성을 포기하면 얼마나 손해인가"를 점근상대효율로 재고, 의외로 손해가 작다는 것을 보인다.
+Hogg·McKean·Craig 『Introduction to Mathematical Statistics』 10장을 정리했다. 지금까지의 추론은 대부분 정규분포를 가정했다. 이 장은 분포의 모양을 거의 가정하지 않는 방법(부호, 순위)과, 이상치가 섞여도 크게 흔들리지 않는 추정량을 다룬다. "정규성을 포기하면 얼마나 손해인가"를 점근상대효율로 재고, 의외로 손해가 작다는 것을 보인다. 회귀모형의 M추정과 붕괴점은 [회귀분석 10편](/posts/reg-10-robust)에서 이어진다.
 
 ```r title="환경 설정"
 library(tidyverse)
@@ -208,7 +208,7 @@ c(mean = mean(x), median = median(x), hodges_lehmann = median(w[upper.tri(w, dia
 | 호지스-레만 | 유계 | 29% | 0.955 |
 | 후버 ($k = 1.345\sigma$) | 유계 | 50% (척도를 로버스트하게 추정할 때) | 0.95 |
 
-## 요약
+## 정리
 
 | 개념 | 핵심 |
 |---|---|
@@ -223,5 +223,3 @@ c(mean = mean(x), median = median(x), hodges_lehmann = median(w[upper.tri(w, dia
 ## 참고자료
 
 - Hogg, R. V., McKean, J. W., & Craig, A. T. *Introduction to Mathematical Statistics* (8th ed.), Chapter 10.
-
-다음 글: [수리통계학 - 베이즈 통계](/posts/ms-14-bayesian)

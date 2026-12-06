@@ -1,6 +1,6 @@
 ---
 title: 'Windows에서 리눅스 쓰기: WSL2의 구조와 설정'
-published: 2026-11-16
+published: 2026-11-03
 draft: false
 description: 'WSL2가 실제 리눅스 커널을 경량 VM으로 띄우는 방식, WSL1과의 차이, 데이터 분석에서 쓰는 이유, 설치와 작업 경로·메모리 설정을 정리했다.'
 series: '데이터 분석 환경'
@@ -8,7 +8,7 @@ seriesOrder: 2
 tags: ['데이터 엔지니어링']
 ---
 
-Airflow, Spark, Kafka 같은 데이터 도구는 Windows를 공식 지원하지 않거나 지원이 제한적이다. 예전에는 VMware, VirtualBox로 가상 머신을 띄우거나 듀얼 부팅을 했지만, 지금은 Microsoft가 제공하는 **WSL2(Windows Subsystem for Linux 2)**로 Windows 안에서 리눅스를 쓴다. 리눅스와 격리 환경의 기본 개념은 [앞 글](/posts/linux-for-data-analysts)에 있다.
+Airflow, Spark, Kafka 같은 데이터 도구는 Windows를 공식 지원하지 않거나 지원이 제한적이다. 예전에는 VMware, VirtualBox로 가상 머신을 띄우거나 듀얼 부팅을 했지만, 지금은 Microsoft가 제공하는 **WSL2(Windows Subsystem for Linux 2)로** Windows 안에서 리눅스를 쓴다. 리눅스와 격리 환경의 기본 개념은 [앞 글](/posts/linux-for-data-analysts)에 있다.
 
 ## 1. WSL2란
 
@@ -77,3 +77,8 @@ processors=4
 - WSL2는 시스템 콜 번역(WSL1)이 아니라 실제 리눅스 커널을 경량 VM으로 띄운다. 그래서 Docker가 그대로 돈다.
 - 데이터와 코드는 `/home` 아래 리눅스 경로에 둔다. `/mnt/c`에서 돌리면 느리다.
 - 메모리를 많이 쓰는 작업을 한다면 `.wslconfig`로 상한을 정하고 `wsl --shutdown`으로 적용한다.
+
+## 참고자료
+
+- [Microsoft Learn - What is WSL?](https://learn.microsoft.com/en-us/windows/wsl/about)
+- [Microsoft Learn - Advanced settings configuration in WSL](https://learn.microsoft.com/en-us/windows/wsl/wsl-config)

@@ -1,6 +1,6 @@
 ---
 title: '수리통계학 - 최적 검정'
-published: 2026-11-22
+published: 2026-11-19
 draft: false
 description: '최강력 기각역과 네이만-피어슨 보조정리, 균일최강력검정과 그것이 없는 경우, 단조가능도비와 칼린-루빈 정리, 정규모형의 가능도비 검정(t검정, 두 표본 t, 분산비 F), 왈드의 축차확률비검정, 미니맥스 검정과 분류 규칙을 정리한다.'
 series: '수리통계학'
@@ -203,7 +203,7 @@ $$
 | 제어하는 것 | $\alpha$를 정하고 검정력을 계산 | $\alpha, \beta$를 모두 정함 |
 | 적합한 곳 | 자료를 한꺼번에 얻을 때 | 관측이 비싸고 하나씩 들어올 때 |
 
-## 요약
+## 정리
 
 | 개념 | 핵심 |
 |---|---|
@@ -218,5 +218,3 @@ $$
 ## 참고자료
 
 - Hogg, R. V., McKean, J. W., & Craig, A. T. *Introduction to Mathematical Statistics* (8th ed.), Chapter 8.
-
-다음 글: [수리통계학 - 정규선형모형](/posts/ms-12-normal-linear-models)

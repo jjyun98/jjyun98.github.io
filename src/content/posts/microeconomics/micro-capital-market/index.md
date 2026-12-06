@@ -188,3 +188,8 @@ $$
 | IRR | NPV = 0인 할인율 | 7.7% |
 | CAPM | $R_f + \beta(R_m - R_f)$ | 13% |
 | 고갈자원 | $P - MC$가 $r$로 상승 | |
+
+## 참고자료
+
+- Pindyck, R. S., Rubinfeld, D. L., 『미시경제학』, 15장.
+- Pindyck·Rubinfeld 『미시경제학』 기반 강의 자료, 15장.

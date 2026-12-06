@@ -231,7 +231,7 @@ ggsave("plot.png", p, width = 7, height = 4.5, dpi = 300)
 - 그래프를 지정하지 않으면 마지막으로 그린 그래프를 저장한다.
 - 같은 크기로 저장해야 글자 크기가 그래프마다 일정하다.
 
-## 요약
+## 정리
 
 | 하고 싶은 것 | 코드 |
 |---|---|
@@ -252,5 +252,3 @@ ggsave("plot.png", p, width = 7, height = 4.5, dpi = 300)
 
 - *R for Data Science* (2nd ed.): [11 Communication](https://r4ds.hadley.nz/communication.html)
 - [ggrepel](https://ggrepel.slowkow.com/), [ggplot2 공식 문서](https://ggplot2.tidyverse.org/)
-
-다음 글: [R4DS - 논리형과 수 다루기](/posts/r4ds-logical-numbers)

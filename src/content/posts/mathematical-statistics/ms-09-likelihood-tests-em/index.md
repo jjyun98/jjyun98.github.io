@@ -1,6 +1,6 @@
 ---
 title: '수리통계학 - 가능도 기반 검정과 EM 알고리즘'
-published: 2026-11-22
+published: 2026-11-17
 draft: false
 description: '가능도비 검정과 윌크스 정리, 왈드 검정과 스코어 검정의 유도와 점근 동등성, 다모수 피셔정보행렬과 장애모수, 제약이 여럿인 가능도비 검정과 자유도, G검정, 불완전 자료의 EM 알고리즘과 단조 증가 성질을 정리한다.'
 series: '수리통계학'
@@ -201,7 +201,7 @@ round(path[c(1:5, 31)], 4)
 | 수렴 | 빠름 (2차), 발산할 수 있음 | 느림 (1차), 가능도가 단조 증가 |
 | 표준오차 | 헤세행렬에서 바로 | 별도 계산 필요 |
 
-## 요약
+## 정리
 
 | 개념 | 핵심 |
 |---|---|
@@ -217,5 +217,3 @@ round(path[c(1:5, 31)], 4)
 ## 참고자료
 
 - Hogg, R. V., McKean, J. W., & Craig, A. T. *Introduction to Mathematical Statistics* (8th ed.), Chapter 6.3–6.6.
-
-다음 글: [수리통계학 - 충분성](/posts/ms-10-sufficiency)

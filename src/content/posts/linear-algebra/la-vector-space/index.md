@@ -10,8 +10,6 @@ tags: ['수학', 'R', 'Python']
 
 벡터공간은 선형대수의 모든 개념이 놓이는 무대다. 이 글은 벡터공간과 내적공간의 공리, 부분공간과 생성, 일차독립, 기저와 차원, 행렬의 네 가지 기본 공간 중 행공간·열공간·영공간과 계수를 정리한다. 코드는 해당 절에 붙였고, 통계에서의 쓰임(공선성, 자유도, 추정 가능한 대비)과 비교 절을 더했다.
 
-이전 글: [선형대수 - 행렬식, 치환과 보간다항식](/posts/la-determinant)
-
 ## 1. 벡터공간
 
 ### 공리
@@ -227,7 +225,7 @@ $$
 \operatorname{rank}(\mathbf{A}) + \operatorname{nullity}(\mathbf{A}) = n \;(\text{열의 수} = \text{변수의 수})
 $$
 
-이 차원정리는 다음 글들의 선형사상에서 $\dim\operatorname{Im}(L) + \dim\operatorname{Ker}(L) = \dim V$로 다시 등장한다.
+이 차원정리는 [선형사상](/posts/la-linear-map)에서 $\dim\operatorname{Im}(L) + \dim\operatorname{Ker}(L) = \dim V$로 다시 등장한다.
 
 ### 네 가지 기본 부분공간
 
@@ -340,5 +338,3 @@ $\dim V = n$이면 $n$개의 벡터는 둘 중 하나만 확인해도 기저다.
 
 - 하길찬, 『해설이 있는 선형대수학』
 - 유호석, 「선형대수학」, 세종대학교, KOCW 공개강의
-
-다음 글: [선형대수 - 정규직교기저와 최소제곱법](/posts/la-orthonormal)

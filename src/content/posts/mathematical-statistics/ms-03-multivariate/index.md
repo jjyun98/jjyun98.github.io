@@ -1,6 +1,6 @@
 ---
 title: '수리통계학 - 다변량분포'
-published: 2026-11-22
+published: 2026-11-11
 draft: false
 description: '결합분포와 주변분포, 야코비안을 이용한 이변량 변환, 조건부분포와 조건부기댓값, 반복기댓값과 전분산 공식, 독립의 판정, 공분산과 상관계수, 선형 조건부평균, 확률벡터의 평균과 공분산행렬, 선형결합의 평균과 분산을 정리한다.'
 series: '수리통계학'
@@ -259,7 +259,7 @@ $$
 | 일변량 대 다변량 변환 | $\lvert dx/dy \rvert$ | 야코비안 행렬식 $\lvert J \rvert$ |
 | 변환 기법 대 mgf 기법 | 결합 pdf 전체를 얻음 | 독립 합의 분포를 빠르게 판별 |
 
-## 요약
+## 정리
 
 | 개념 | 핵심 |
 |---|---|
@@ -276,5 +276,3 @@ $$
 ## 참고자료
 
 - Hogg, R. V., McKean, J. W., & Craig, A. T. *Introduction to Mathematical Statistics* (8th ed.), Chapter 2.
-
-다음 글: [수리통계학 - 주요 분포](/posts/ms-04-special-distributions)

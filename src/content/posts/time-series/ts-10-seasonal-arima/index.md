@@ -229,7 +229,7 @@ c(airline_AICc = fit_air$aicc, regression_AR1_AICc = fit_reg$aicc)
 
 어느 쪽이 나은지는 추세와 계절이 얼마나 안정적인지에 달려 있어 자료마다 다르다. 실제 분석에서는 시험 구간이나 시계열 교차검증(`tsCV`)의 예측오차로 정한다.
 
-## 시리즈 정리
+## 정리
 
 | 편 | 방법 | 핵심 가정 | R |
 |---|---|---|---|
@@ -243,3 +243,8 @@ c(airline_AICc = fit_air$aicc, regression_AR1_AICc = fit_reg$aicc)
 | 10 | SARIMA | 확률적 계절성 | `Arima(seasonal = )` |
 
 이 시리즈는 강의 범위인 교재 10장까지 다뤘다. 교재 11장 이후의 개입분석, 전이함수 모형, 다변량 시계열(VAR), 조건부 이분산(ARCH·GARCH) 모형은 다루지 않았다.
+
+## 참고자료
+
+- 조신섭·손영숙·성병찬, 『SAS/ETS를 이용한 시계열분석』, 10장.
+- 이영미, 시계열분석 강의, 전북대학교.

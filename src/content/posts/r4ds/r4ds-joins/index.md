@@ -1,6 +1,6 @@
 ---
 title: 'R4DS - join으로 테이블 합치기'
-published: 2022-08-22
+published: 2022-08-21
 draft: false
 description: '기본키와 외래키, join_by, mutating join(left/inner/right/full), filtering join(semi/anti), 키 중복과 집합 연산을 nycflights13으로 정리'
 series: 'R for Data Science'
@@ -167,7 +167,7 @@ setdiff(df1, df2)     # df1에만 있는 행
 | 엉뚱한 열이 키로 쓰임 | `join_by()`를 생략했다. 키를 직접 지정 |
 | 같은 이름 열에 `.x`, `.y`가 붙음 | 키가 아닌 열 이름이 겹친다. 필요 없는 열을 먼저 `select`하거나 `suffix =` 지정 |
 
-## 요약
+## 정리
 
 | 하고 싶은 것 | 코드 |
 |---|---|
@@ -184,5 +184,3 @@ setdiff(df1, df2)     # df1에만 있는 행
 
 - *R for Data Science* (2nd ed.): [19 Joins](https://r4ds.hadley.nz/joins.html)
 - [dplyr: Mutating joins](https://dplyr.tidyverse.org/reference/mutate-joins.html)
-
-다음 글: [R4DS - 외부 데이터: Excel, 데이터베이스, Parquet](/posts/r4ds-external-data)

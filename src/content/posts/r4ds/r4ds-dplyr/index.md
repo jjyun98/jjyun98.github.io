@@ -246,7 +246,7 @@ R4DS의 워크플로 장(Workflow: basics, style)에서 실수를 줄여 주는 
 | 평균이 극단적인 그룹이 맨 위에 | 개수가 적은 그룹이다. `n()`을 함께 보고 거른다 |
 | 결과가 저장되지 않음 | dplyr은 원본을 바꾸지 않는다. `df <- df \|> mutate(...)` |
 
-## 요약
+## 정리
 
 | 하고 싶은 것 | 코드 |
 |---|---|
@@ -265,5 +265,3 @@ R4DS의 워크플로 장(Workflow: basics, style)에서 실수를 줄여 주는 
 
 - *R for Data Science* (2nd ed.): [3 Data transformation](https://r4ds.hadley.nz/data-transform.html), [12 Logical vectors](https://r4ds.hadley.nz/logicals.html), [13 Numbers](https://r4ds.hadley.nz/numbers.html)
 - [dplyr 공식 문서](https://dplyr.tidyverse.org/)
-
-다음 글: [R4DS - 데이터 불러오기와 tidy data](/posts/r4ds-tibble-tidydata)

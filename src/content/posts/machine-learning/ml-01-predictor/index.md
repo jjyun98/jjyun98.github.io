@@ -134,7 +134,7 @@ sklearn.ensemble.RandomForestClassifier().predict(XX)
 
 sklearn의 `LinearRegression`은 계수는 주지만 표준오차와 p-값은 주지 않는다. 예측이 목적이기 때문이다. 추론이 필요하면 `statsmodels`나 R을 쓴다. 다만 이 시리즈에서도 계수의 해석은 자주 본다. 2편부터는 계수가 이상하게 나오는 상황(다중공선성, 이상치)이 곧 예측이 나빠지는 신호이기 때문이다.
 
-## 요약
+## 정리
 
 | 개념 | 내용 |
 |---|---|

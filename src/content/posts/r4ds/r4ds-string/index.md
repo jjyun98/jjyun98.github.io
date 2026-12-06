@@ -230,7 +230,7 @@ tibble(code = c("a-12", "b-7")) |>
 | 대소문자 때문에 놓침 | `regex(pattern, ignore_case = TRUE)` 또는 먼저 `str_to_lower` |
 | `str_c` 결과가 NA | 입력에 NA가 있다. `str_replace_na()`나 `str_glue()` |
 
-## 요약
+## 정리
 
 | 하고 싶은 것 | 코드 |
 |---|---|
@@ -248,5 +248,3 @@ tibble(code = c("a-12", "b-7")) |>
 
 - *R for Data Science* (2nd ed.): [14 Strings](https://r4ds.hadley.nz/strings.html), [15 Regular expressions](https://r4ds.hadley.nz/regexps.html)
 - [stringr 공식 문서와 치트시트](https://stringr.tidyverse.org/)
-
-다음 글: [R4DS - factor 다루기](/posts/r4ds-factor)

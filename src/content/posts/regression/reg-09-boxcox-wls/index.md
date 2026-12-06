@@ -1,6 +1,6 @@
 ---
 title: '회귀분석 - 박스-칵스 변환과 가중최소제곱'
-published: 2026-11-29
+published: 2026-11-23
 draft: false
 description: '박스-칵스 변환족, 야코비안을 포함한 프로파일 가능도로 λ를 추정하는 법과 신뢰구간, 설명변수 변환(박스-티드웰), 일반화최소제곱(에이트킨 추정량)의 유도와 BLUE 성질, 가중최소제곱의 가중치 선택(알려진 가중치, 추정한 분산함수), 이분산-일치 표준오차를 정리한다.'
 series: '회귀분석'
@@ -29,7 +29,7 @@ $$
 
 ### 1.2 최대가능도 추정
 
-변환된 $y^{(\lambda)}$가 정규라면, **원래 $y$**의 밀도는 야코비안 $\prod_i|dy_i^{(\lambda)}/dy_i| = \prod_iy_i^{\lambda - 1}$을 곱해야 한다. 그래서 로그가능도는
+변환된 $y^{(\lambda)}$가 정규라면, **원래 $y$의** 밀도는 야코비안 $\prod_i|dy_i^{(\lambda)}/dy_i| = \prod_iy_i^{\lambda - 1}$을 곱해야 한다. 그래서 로그가능도는
 
 $$
 \ell(\boldsymbol\beta, \sigma^2, \lambda) = -\frac n2\log(2\pi\sigma^2) - \frac{1}{2\sigma^2}\lVert\mathbf{y}^{(\lambda)} - \mathbf{X}\boldsymbol\beta\rVert^2 + (\lambda - 1)\sum_i\log y_i
@@ -138,7 +138,7 @@ $$
 \hat{\boldsymbol\beta}_{\text{WLS}} = \arg\min\sum_iw_i(y_i - \mathbf{x}_i'\boldsymbol\beta)^2 = (\mathbf{X}'\mathbf{WX})^{-1}\mathbf{X}'\mathbf{Wy}
 $$
 
-인 **가중최소제곱(WLS)**이 된다. 분산이 큰 관측값일수록 가중치를 작게 준다. 변환은 $\sqrt{w_i}y_i$를 $\sqrt{w_i}\mathbf{x}_i$에 회귀하는 것이다(절편 열도 $\sqrt{w_i}$가 된다).
+인 **가중최소제곱(WLS)이** 된다. 분산이 큰 관측값일수록 가중치를 작게 준다. 변환은 $\sqrt{w_i}y_i$를 $\sqrt{w_i}\mathbf{x}_i$에 회귀하는 것이다(절편 열도 $\sqrt{w_i}$가 된다).
 
 가중치를 정하는 상황은 셋이다.
 
@@ -213,7 +213,7 @@ HC3        5.932 0.4275
 | 필요한 것 | 양수 $y$ | 분산 구조 | 큰 표본 |
 | 계수 해석 | 변환 척도 | 그대로 | 그대로 |
 
-## 요약
+## 정리
 
 - 박스-칵스 $\lambda$는 야코비안을 포함한 프로파일 가능도로 추정한다. SSE만 비교하면 틀린다. 신뢰구간 안의 해석하기 쉬운 값을 고른다.
 - $\text{Cov}(\boldsymbol\varepsilon) = \sigma^2\mathbf{V}$이면 백색화 후 OLS인 GLS $(\mathbf{X}'\mathbf{V}^{-1}\mathbf{X})^{-1}\mathbf{X}'\mathbf{V}^{-1}\mathbf{y}$가 BLUE다. 대각인 경우가 WLS다.

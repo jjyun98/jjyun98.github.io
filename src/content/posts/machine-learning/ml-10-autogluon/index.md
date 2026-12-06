@@ -171,7 +171,7 @@ predictr.fit(tr, hyperparameters=hp)
 | 미래·범위 밖을 예측할 때 | 선형 성분이 있는 모형과 비교, 예측 범위 확인 |
 | 텍스트·이미지가 주가 될 때 | `MultiModalPredictor` (이 시리즈에서는 다루지 않음) |
 
-## 요약
+## 정리
 
 | 단계 | AutoGluon이 하는 일 |
 |---|---|

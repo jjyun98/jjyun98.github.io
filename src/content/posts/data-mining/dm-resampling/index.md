@@ -241,7 +241,7 @@ tibble(term = names(coef_fn(auto, seq_len(nrow(auto)))),
 
 `summary()`의 표준오차는 오차의 등분산과 모형이 맞다는 가정에서 나온 공식값이다. 부트스트랩은 그런 가정이 필요 없다. 2차 모형처럼 모형이 데이터에 잘 맞으면 두 값이 비슷하다. 1차 모형으로 바꿔 보면 공식값이 상대적으로 작게 나오는데, 모형이 틀려 잔차 분산 추정이 왜곡되기 때문이다.
 
-## 요약
+## 정리
 
 | 방법 | 목적 | 핵심 |
 |---|---|---|
@@ -250,3 +250,8 @@ tibble(term = names(coef_fn(auto, seq_len(nrow(auto)))),
 | k-겹 CV | 테스트 오차 추정 | $k = 5, 10$이 편향-분산 균형 |
 | 부트스트랩 | 표준오차, 신뢰구간 | 원자료에서 복원추출, 가정이 적다 |
 | 주의 | 데이터에서 배우는 모든 단계는 fold 안에서 | 그렇지 않으면 오차가 낙관적으로 나온다 |
+
+## 참고자료
+
+- James, G., Witten, D., Hastie, T., Tibshirani, R. (2023). *An Introduction to Statistical Learning with Applications in R*, 2nd ed., 5장.
+- 이영미, 데이터마이닝 강의, 전북대학교.

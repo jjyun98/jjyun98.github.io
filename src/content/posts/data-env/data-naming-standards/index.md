@@ -1,6 +1,6 @@
 ---
 title: '분석용 데이터 저장소 구조와 테이블·컬럼 네이밍 표준'
-published: 2026-11-13
+published: 2026-11-11
 draft: false
 description: '원본·정제·배포 데이터를 계층으로 나누는 폴더 구조, TB_·_CD·_AMT 같은 테이블·컬럼 명명 규칙, 영문 물리명을 한글로 보는 방법, CSV 인코딩과 엑셀 한계까지 정리했다.'
 series: '데이터 분석 환경'
@@ -189,3 +189,7 @@ UTF-8로 저장한 CSV를 한국어 엑셀에서 더블클릭해 열면 한글�
 - 테이블은 `TB_` + 업무코드 + 주제, 컬럼은 표준 약어 + 분류어로 짓는다. 분류어가 타입을 정하고, 코드·번호는 문자열이다.
 - 영문과 한글의 대응은 컬럼 정의 테이블 한 곳에 두고, 한글 뷰·로딩 헬퍼·BI 표시 이름이 모두 그것을 읽게 한다.
 - 엑셀용 CSV는 BOM을 붙이고, 백만 행이 넘거나 공간 좌표가 든 데이터는 엑셀 밖에서 다룬다.
+
+## 참고자료
+
+- [Databricks - Medallion Architecture](https://www.databricks.com/glossary/medallion-architecture)

@@ -1,11 +1,11 @@
 ---
 title: '회귀분석 - 중선형회귀모형'
-published: 2026-11-29
+published: 2026-11-18
 draft: false
 description: '중회귀모형의 행렬 표현, 정규방정식과 최소제곱 추정량, 추정량의 평균과 공분산, 다변량 가우스-마르코프 정리의 증명, 편회귀계수의 의미(프리시-워-로벨 정리와 추가변수그림), 개별 계수 추론과 동시 신뢰영역, 전체 F검정, 수정결정계수, 추가제곱합과 부분 F검정, 표준화 회귀계수를 정리한다.'
 series: '회귀분석'
 seriesOrder: 4
-tags: ['통계학', '회귀분석', '선형대수', 'R']
+tags: ['통계학', '회귀분석', '수학', 'R']
 ---
 
 김충락·강근석 『회귀분석』 2판과 KOCW 회귀분석(I) 9~10주 범위다. [2편](/posts/reg-02-simple-regression)의 결과를 행렬로 다시 쓰면 설명변수가 몇 개든 같은 식이 된다. 새로 생기는 문제는 "다른 변수를 고정했을 때"라는 편회귀계수의 의미와, 여러 계수를 함께 검정하는 방법이다. 예시는 R의 `stackloss` 자료다(질산 공장 21일의 암모니아 손실 `stack.loss`, 공기 흐름 `Air.Flow`, 냉각수 온도 `Water.Temp`, 산 농도 `Acid.Conc.`).
@@ -303,7 +303,7 @@ Acid.Conc.  -0.080141    -0.080141 -0.080141
 | 순차(Type I) | 앞 변수들이 있을 때의 추가분 | 예 | 예 | 순차적 모형 구축 |
 | 부분(Type II·III) | 나머지 전부가 있을 때의 추가분 | 아니오 | 아니오 | 개별 $t^2$과 같음 |
 
-## 요약
+## 정리
 
 - $\mathbf{b} = (\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'\mathbf{y}$, $\text{Cov}(\mathbf{b}) = \sigma^2(\mathbf{X}'\mathbf{X})^{-1}$, $s^2 = \text{SSE}/(n - p)$.
 - 가우스-마르코프: $\text{Cov}(\tilde{\boldsymbol\beta}) = \text{Cov}(\mathbf{b}) + \sigma^2\mathbf{DD}'$. 모든 일차결합에서 최소분산이다.

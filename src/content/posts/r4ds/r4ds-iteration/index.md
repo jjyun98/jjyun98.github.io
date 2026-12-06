@@ -223,7 +223,7 @@ all_mpg |> count(file)
 | `x[1]`로 꺼냈는데 리스트 | 원소를 꺼내려면 `x[[1]]` |
 | 파일 합치기에서 `Can't combine <character> and <logical>` | 파일마다 열 타입 추측이 달랐다(`"f"`, `"T"`가 논리값으로). `col_types`로 고정 |
 
-## 요약
+## 정리
 
 | 하고 싶은 것 | 코드 |
 |---|---|
@@ -241,5 +241,3 @@ all_mpg |> count(file)
 
 - *R for Data Science* (2nd ed.): [26 Iteration](https://r4ds.hadley.nz/iteration.html), [27 A field guide to base R](https://r4ds.hadley.nz/base-R.html)
 - [purrr 공식 문서](https://purrr.tidyverse.org/)
-
-다음 글: [R4DS - base R 핵심: 인덱싱, apply, for](/posts/r4ds-base-r)

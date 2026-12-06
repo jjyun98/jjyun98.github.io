@@ -283,7 +283,7 @@ health |> count(smoker, .drop = FALSE)
 | pivot_wider 후 값이 리스트 | 같은 칸에 들어갈 값이 여러 개다(중복). `values_fn = sum` 등으로 집계하거나 중복을 먼저 확인 |
 | separate 후 숫자 계산이 안 됨 | 나눈 결과는 문자형. `as.integer()`, `parse_number()` |
 
-## 요약
+## 정리
 
 | 하고 싶은 것 | 코드 |
 |---|---|
@@ -300,5 +300,3 @@ health |> count(smoker, .drop = FALSE)
 
 - *R for Data Science* (2nd ed.): [5 Data tidying](https://r4ds.hadley.nz/data-tidy.html), [7 Data import](https://r4ds.hadley.nz/data-import.html), [18 Missing values](https://r4ds.hadley.nz/missing-values.html)
 - Hadley Wickham, [Tidy Data](https://www.jstatsoft.org/article/view/v059i10), *Journal of Statistical Software* 59(10), 2014
-
-다음 글: [R4DS - 탐색적 데이터 분석(EDA)](/posts/r4ds-eda)

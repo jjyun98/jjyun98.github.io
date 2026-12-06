@@ -1,11 +1,11 @@
 ---
 title: '회귀분석 - 이차형식과 제곱합'
-published: 2026-11-29
+published: 2026-11-19
 draft: false
 description: '회귀의 제곱합을 사영행렬의 이차형식으로 쓰고, 각 제곱합의 분포(비중심 카이제곱)와 독립성, 평균제곱의 기댓값을 유도한다. 제약 최소제곱으로 일반선형가설 Cβ=d의 F검정을 유도하고 가능도비 검정과 같음을 보인 뒤, 비중심 F분포로 검정력을 계산한다.'
 series: '회귀분석'
 seriesOrder: 5
-tags: ['통계학', '회귀분석', '선형대수', 'R']
+tags: ['통계학', '회귀분석', '수학', 'R']
 ---
 
 김충락·강근석 『회귀분석』 2판과 KOCW 회귀분석(I) 11주 범위다. [4편](/posts/reg-04-multiple-regression)에서 쓴 F검정들이 왜 F분포를 따르는지를 이 글에서 증명한다. 도구는 [1편](/posts/reg-01-matrix-distribution)의 두 정리(대칭 멱등이면 카이제곱, 곱이 0이면 독립)다. 모든 제곱합은 $\mathbf{y}'\mathbf{Py}$ 꼴이고 $\mathbf{P}$는 정사영행렬이다. 정규선형모형 일반의 증명은 [수리통계 정규선형모형](/posts/ms-12-normal-linear-models)에 있고, 여기서는 회귀의 언어로 정리한다.
@@ -209,7 +209,7 @@ sapply(c(q1 = 1, q2 = 2, q4 = 4), function(q) pf(qf(0.95, q, 17), q, 17, ncp = 1
 | $\text{SSR}(\mathbf{X}_2 \mid \mathbf{X}_1)$ | $\mathbf{H} - \mathbf{H}_1$ | $q$ | $\boldsymbol\beta_2'\mathbf{X}_2'(\mathbf{I} - \mathbf{H}_1)\mathbf{X}_2\boldsymbol\beta_2$ | $\boldsymbol\beta_2 = \mathbf{0}$ |
 | $Q$ (일반선형가설) | | $q$ | $(\mathbf{C}\boldsymbol\beta - \mathbf{d})'\mathbf{V}^{-1}(\mathbf{C}\boldsymbol\beta - \mathbf{d})$ | $\mathbf{C}\boldsymbol\beta = \mathbf{d}$ |
 
-## 요약
+## 정리
 
 - 회귀의 제곱합은 직교하는 부분공간으로의 사영 길이 제곱이고, 자유도는 그 부분공간의 차원이다.
 - 대칭 멱등 + 정규 → (비중심) 카이제곱, 사영행렬의 곱이 0 → 독립. 이 둘로 모든 F검정이 정당화된다.

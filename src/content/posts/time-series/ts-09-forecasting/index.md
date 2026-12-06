@@ -207,7 +207,7 @@ map_dfr(cands, \(f) as_tibble(accuracy(forecast(f, h = length(test)), test)["Tes
 
 AR(1)과 AR(2)의 시험 구간 오차가 거의 같고 MA(1)이 조금 크다. 같은 성능이면 모수가 적은 AR(1)을 고른다. `accuracy(forecast, test)`는 학습 구간과 시험 구간의 오차를 함께 준다. 여러 시점에서 원점을 옮겨 가며 1시차 예측오차를 모으는 것이 더 안정적인 비교다(`tsCV()`).
 
-## 요약
+## 정리
 
 | 모형 | $\hat Z_n(l)$ | $Var(e_n(l))$ |
 |---|---|---|
@@ -216,3 +216,8 @@ AR(1)과 AR(2)의 시험 구간 오차가 거의 같고 MA(1)이 조금 크다. 
 | ARMA | 조건부 기대값을 재귀적으로 계산 | $\sigma^2 \sum_{j<l} \psi_j^2$ |
 | ARIMA(0,1,1) | 단순지수평활, $\omega = 1 - \theta$ | $\sigma^2[1 + (l - 1)(1 - \theta)^2]$ |
 | 예측구간 | $\hat Z_n(l) \pm z_{\alpha/2} \sqrt{\widehat{Var}(e_n(l))}$ | `forecast(fit, h, level)` |
+
+## 참고자료
+
+- 조신섭·손영숙·성병찬, 『SAS/ETS를 이용한 시계열분석』, 9장.
+- 이영미, 시계열분석 강의, 전북대학교.

@@ -1,6 +1,6 @@
 ---
 title: '수리통계학 - 확률변수와 기댓값'
-published: 2026-11-22
+published: 2026-11-10
 draft: false
 description: '확률변수와 누적분포함수의 성질, 이산형 pmf와 연속형 pdf, cdf 기법과 단조변환 공식, 확률적분변환, 기댓값의 정의와 선형성, 분산, 적률생성함수와 유일성, 마르코프·체비셰프·옌센 부등식을 정리한다.'
 series: '수리통계학'
@@ -262,7 +262,7 @@ $$
 | 체비셰프 | 평균과 분산 | $1/k^2$ |
 | 옌센 | 볼록성 | 기댓값과 함수의 순서 |
 
-## 요약
+## 정리
 
 | 개념 | 핵심 |
 |---|---|
@@ -278,5 +278,3 @@ $$
 ## 참고자료
 
 - Hogg, R. V., McKean, J. W., & Craig, A. T. *Introduction to Mathematical Statistics* (8th ed.), Chapter 1.5–1.10.
-
-다음 글: [수리통계학 - 다변량분포](/posts/ms-03-multivariate)

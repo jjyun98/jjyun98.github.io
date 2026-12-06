@@ -267,3 +267,8 @@ summary(aov(강도 ~ 석고 + 첨가량, data = cement))
 - 교차형 교호작용이 있으면 주효과로 최적조건을 정하지 않는다.
 - 최적조건 구간의 폭은 $\sqrt{MS_E/n_e}$로 정해지고, $n_e$는 추정에 쓴 효과의 자유도로 정해진다.
 - 풀링 기준은 실험 전에 정한다. 주효과는 풀링하지 않는다.
+
+## 참고자료
+
+- 학부 실험계획법 강의 교재, 3장.
+- Montgomery, D. C. (2001). *Design and Analysis of Experiments* (5th ed.). Wiley.

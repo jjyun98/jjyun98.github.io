@@ -285,7 +285,7 @@ R로 확인한 값이다(`binom.test(1, 10, 0.5)`의 정확 $p$값 0.0215).
 
 이어지는 글은 이 지도를 따른다. 연속형 반응변수의 집단 비교는 [평균 비교](/posts/biostat-mean-comparison), 범주형끼리는 [분할표 분석](/posts/biostat-contingency-diagnostic), 연속형 설명변수는 [상관과 회귀](/posts/biostat-correlation-regression), 이진 반응은 [로지스틱 회귀](/posts/biostat-logistic-regression), 생존시간은 [생존분석](/posts/biostat-survival-analysis)에서 다룬다.
 
-## 요약
+## 정리
 
 | 개념 | 핵심 |
 |---|---|
@@ -295,3 +295,8 @@ R로 확인한 값이다(`binom.test(1, 10, 0.5)`의 정확 $p$값 0.0215).
 | 단측·양측 | 방향은 자료를 보기 전에 정한다 |
 | 신뢰구간 | 검정과 동치, 효과 크기와 정밀도까지 보여 준다 |
 | 큰 표본 검정 | 가능도비, Wald, 점수 검정 |
+
+## 참고자료
+
+- 이재원·박미라·유한나, 『생명과학연구를 위한 통계적 방법』.
+- 최혜미, 생명과학통계 강의, 전북대학교.
