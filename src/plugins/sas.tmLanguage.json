@@ -1,0 +1,184 @@
+{
+  "name": "sas",
+  "scopeName": "source.sas",
+  "displayName": "SAS",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#datalines"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#macro"
+    },
+    {
+      "include": "#step"
+    },
+    {
+      "include": "#statements"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#options"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.sas",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.line.sas",
+          "begin": "^\\s*\\*",
+          "end": ";"
+        }
+      ]
+    },
+    "datalines": {
+      "begin": "(?i)\\b(cards4?|datalines4?|lines4?)\\s*;",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.sas"
+        }
+      },
+      "end": "^\\s*;",
+      "contentName": "string.unquoted.datalines.sas"
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.sas",
+          "begin": "\"",
+          "end": "\"[a-zA-Z]?",
+          "patterns": [
+            {
+              "name": "variable.other.macro.sas",
+              "match": "&+\\w+\\.?"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.sas",
+          "begin": "'",
+          "end": "'[a-zA-Z]?"
+        }
+      ]
+    },
+    "macro": {
+      "patterns": [
+        {
+          "match": "(?i)(%macro)\\s+(\\w+)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.macro.sas"
+            },
+            "2": {
+              "name": "entity.name.function.sas"
+            }
+          }
+        },
+        {
+          "name": "keyword.control.macro.sas",
+          "match": "(?i)%(mend|let|put|if|then|else|do|end|to|by|while|until|global|local|include|eval|sysevalf|sysfunc|str|nrstr|quote|bquote|scan|substr|upcase|return|goto)\\b"
+        },
+        {
+          "name": "entity.name.function.macro-call.sas",
+          "match": "%\\w+"
+        },
+        {
+          "name": "variable.other.macro.sas",
+          "match": "&+\\w+\\.?"
+        }
+      ]
+    },
+    "step": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(proc)\\s+(\\w+)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.step.sas"
+            },
+            "2": {
+              "name": "entity.name.function.proc.sas"
+            }
+          }
+        },
+        {
+          "match": "(?i)^\\s*(data)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.step.sas"
+            }
+          }
+        },
+        {
+          "name": "keyword.control.step.sas",
+          "match": "(?i)\\b(run|quit|endsas)\\s*(?=;)"
+        }
+      ]
+    },
+    "statements": {
+      "patterns": [
+        {
+          "name": "keyword.control.flow.sas",
+          "match": "(?i)\\b(if|then|else|do|end|to|while|until|output|delete|return|leave|continue|stop|abort)\\b"
+        },
+        {
+          "match": "(?i)(?:^|(?<=;))\\s*\\b(set|merge|update|modify|infile|input|put|file|retain|keep|drop|rename|length|format|informat|label|array|attrib|where|var|class|model|by|id|freq|weight|tables?|strata|repeated|random|lsmeans|means|estimate|contrast|output|paired|title\\d*|footnote\\d*|libname|filename|options|ods|time|test|exact|plots?|histogram|qqplot|probplot|scatter|series|vbox|hbox|vbar|hbar|reg|lsmestimate|slice|store|baseline|hazardratio|units|effect|parms|power|twosamplemeans|onesamplemeans|pairedmeans|twosamplefreq|onewayanova|onesamplefreq|select|when|otherwise|call)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.other.statement.sas"
+            }
+          }
+        }
+      ]
+    },
+    "functions": {
+      "name": "support.function.sas",
+      "match": "(?i)\\b(abs|ceil|floor|round|int|log|log10|exp|sqrt|sum|mean|min|max|std|var|n|nmiss|cmiss|missing|substr|scan|index|upcase|lowcase|propcase|trim|strip|compress|cat|cats|catx|catt|put|input|today|mdy|year|month|day|intck|intnx|lag\\d*|dif\\d*|probnorm|probt|probchi|probf|quantile|cdf|pdf|rand|ranuni|rannor|first|last)(?=\\s*[(.])"
+    },
+    "options": {
+      "match": "(?i)\\b(\\w+)\\s*(=)(?!=)",
+      "captures": {
+        "1": {
+          "name": "variable.parameter.option.sas"
+        },
+        "2": {
+          "name": "keyword.operator.assignment.sas"
+        }
+      }
+    },
+    "numbers": {
+      "name": "constant.numeric.sas",
+      "match": "(?<![\\w.])(\\d+\\.?\\d*([eE][-+]?\\d+)?|\\.\\d+)(?![\\w])"
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.logical.sas",
+          "match": "(?i)\\b(and|or|not|in|eq|ne|gt|lt|ge|le)\\b"
+        },
+        {
+          "name": "keyword.operator.sas",
+          "match": "[-+*/<>=^~|!]+|@@?|\\$"
+        }
+      ]
+    }
+  }
+}
