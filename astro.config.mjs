@@ -27,6 +27,7 @@ import remarkGemoji from './src/plugins/remark-gemoji' /* for shortcode emoji su
 import rehypePixelated from './src/plugins/rehype-pixelated' /* Custom plugin to handle pixelated images */
 import rehypeMathHeadings from './src/plugins/rehype-math-headings' /* TOC에 수식 구분자 유지 */
 import rehypeTableWrapper from './src/plugins/rehype-table-wrapper' /* 모바일 표 가로 스크롤 래퍼 */
+import sasGrammar from './src/plugins/sas.tmLanguage.json' /* Shiki 내장 SAS 문법은 주석만 칠해서 직접 정의 */
 
 // https://astro.build/config
 export default defineConfig({
@@ -85,6 +86,9 @@ export default defineConfig({
         wrap: false,
       },
       plugins: [pluginLineNumbers()],
+      shiki: {
+        langs: [sasGrammar],
+      },
     }), // Must come after expressive-code integration
     mdx(),
   ],
