@@ -39,6 +39,10 @@ $$
 
 이다. 기하학적으로 $\hat{\mathbf{y}}$는 $\mathbf{y}$를 $\mathbf{X}$의 열공간에 정사영한 벡터이고, 정규방정식 $\mathbf{X}'(\mathbf{y} - \mathbf{Xb}) = \mathbf{0}$은 "잔차가 모든 설명변수 열과 직교한다"는 뜻이다([사영 글](/posts/la-orthonormal)). 수치 계산은 $(\mathbf{X}'\mathbf{X})^{-1}$을 직접 구하지 않고 QR 분해로 한다. `lm()`도 QR을 쓴다.
 
+![y를 X의 열공간 평면에 수직으로 내린 발이 적합값 ŷ이고, 그 수직선이 잔차 e다. 평면 위의 다른 점 Xβ까지의 거리는 항상 e보다 길다](./figures/fig-reg-projection.svg)
+
+평면 위의 점 $\mathbf{X}\boldsymbol\beta$ 가운데 $\mathbf{y}$와의 거리 $\lVert\mathbf{y} - \mathbf{X}\boldsymbol\beta\rVert$가 가장 짧은 점은 수선의 발이다. 잔차제곱합을 최소화하는 것과 수선의 발을 찾는 것은 같은 문제다. 잔차가 평면과 직각이라는 조건이 정규방정식이다.
+
 ```r title="정규방정식 풀이와 lm 비교"
 b <- solve(crossprod(X), crossprod(X, y))
 fit <- lm(stack.loss ~ ., data = d)
