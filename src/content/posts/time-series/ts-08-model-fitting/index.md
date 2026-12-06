@@ -270,7 +270,7 @@ auto.arima(gas, stepwise = FALSE, approximation = FALSE)
 
 `auto.arima()`는 기본으로 KPSS 단위근 검정(`test = "kpss"`)으로 $d$를 정하고 AICc(`ic = "aicc"`)로 $p$, $q$를 고른다. 기본값은 `stepwise = TRUE`, `approximation = TRUE`로 후보를 일부만 빠르게 탐색하므로, 위 코드는 두 인자를 `FALSE`로 두어 가능한 모든 후보를 정확한 가능도로 비교한다. 가스로 자료에서는 ARIMA(3,1,1)을 고르는데, `ma1` $\approx -0.99$로 $(1 - B)$와 거의 약분된다. 즉 차분과 MA(1)이 서로 상쇄된 것이라 사실상 앞에서 고른 정상 AR(3)과 같은 모형이고, 불필요한 차분(과대차분)의 흔적이다. 빠른 출발점이지만, 식별 그림과 잔차 진단 없이 결과를 그대로 쓰면 안 된다. 자동 선택은 AICc 하나와 단위근 검정 한 번에 의존하지만, 수동 식별은 SACF·SPACF의 모양과 잔차 진단, 계수의 유의성을 함께 본다. 두 방법이 고른 모형이 다르면 두 모형을 모두 진단해 비교한다.
 
-## 요약
+## 정리
 
 | 단계 | 할 일 | R |
 |---|---|---|
@@ -281,3 +281,8 @@ auto.arima(gas, stepwise = FALSE, approximation = FALSE)
 | 계수 검정 | $\hat\beta / SE$ | `fit$var.coef` |
 | 잔차 진단 | Ljung-Box, 정규성 | `checkresiduals()`, `jarque.bera.test()` |
 | 과대적합 | 모수 하나 추가 후 유의성, 추정값 변화 | 후보 모형 비교 |
+
+## 참고자료
+
+- 조신섭·손영숙·성병찬, 『SAS/ETS를 이용한 시계열분석』, 8장.
+- 이영미, 시계열분석 강의, 전북대학교.

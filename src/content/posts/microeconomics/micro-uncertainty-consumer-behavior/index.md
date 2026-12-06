@@ -180,3 +180,8 @@ $$
 | 위험프리미엄 | $E[W] - CE$ | 1.34 |
 | 최대 보험료 | $W_0 - CE$ | 11.34 |
 | 위험-수익 예산선 | $R_p = R_f + \frac{R_m - R_f}{\sigma_m}\sigma_p$ | |
+
+## 참고자료
+
+- Pindyck, R. S., Rubinfeld, D. L., 『미시경제학』, 5장.
+- Pindyck·Rubinfeld 『미시경제학』 기반 강의 자료, 5장.

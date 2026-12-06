@@ -210,7 +210,7 @@ ggplot(mpg) + geom_point(aes(x='displ', y='hwy'), alpha=0.5) + facet_grid('drv~y
 
 면분할은 색과 함께 고차원을 표현하는 또 하나의 수단이다. 그룹이 많아 색으로 구분하기 어려울 때 특히 쓸모 있다.
 
-## 5. 정리: 일곱 요소
+## 정리
 
 | 요소 | plotnine | 예 |
 |---|---|---|

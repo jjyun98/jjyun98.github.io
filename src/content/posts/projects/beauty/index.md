@@ -33,7 +33,7 @@ tags: ['데이터 분석', '데이터 엔지니어링', 'SQL']
 
 전체 데이터베이스의 구조는 다음과 같다.
 
-![project erd](./cosmetic_erd.svg)
+![project erd](./figures/cosmetic_erd.svg)
 
 ### 테이블 구조 요약
 
@@ -164,7 +164,6 @@ ORDER BY skintype ASC;
   scrolling="no">
 </iframe>
 
-
 ```sql
 SELECT DISTINCT skintone, COUNT(*) AS cnt
 FROM profiles
@@ -181,7 +180,6 @@ ORDER BY skintone ASC;
 | 5 | **B05** | 어두운/태닝 톤 | 3,501 | 구릿빛 혹은 어두운 피부 |
 | 6 | **B06** | 기타/특수 톤 | 2,460 | 붉은기/노란기 강한 피부 |
 | 7 | **-** | 정보 미기입(Null) | 115,901 | |
-
 
 분석을 위해 다음과 같은 핵심 지표를 정의했다.
 
@@ -332,6 +330,10 @@ FROM final_metrics
 ORDER BY keyword_name, month;
 ```
 
-## 5. 결론 및 다음 단계
+## 정리
 
 이 글에서는 화장품 성분 분석 프로젝트의 기반 작업으로 올리브영 카테고리·제품·프로필·리뷰 데이터 구조와 Athena 스키마를 설계하고, 키워드 트렌드를 정량화하기 위한 SOV, NSS, MoM 지표 산출 쿼리를 구성했다. 이어지는 분석 단계에서는 이 지표들을 바탕으로 카테고리별 급상승 성분 키워드와 리뷰 반응을 비교하게 된다.
+
+## 참고자료
+
+- [Amazon Athena User Guide](https://docs.aws.amazon.com/athena/latest/ug/what-is.html)

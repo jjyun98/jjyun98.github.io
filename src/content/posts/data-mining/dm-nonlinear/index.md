@@ -189,7 +189,7 @@ newd |>
 
 `type = "terms"`는 각 항의 기여분 $\hat f_j(x)$를 따로 돌려준다. 나이 효과는 40대 초반까지 오르다가 60대 이후 떨어진다. 학력과 연도를 고정한 상태의 효과다.
 
-## 요약
+## 정리
 
 | 방법 | 유연성 조절 | 특징 |
 |---|---|---|
@@ -200,3 +200,8 @@ newd |>
 | 평활 스플라인 | $\lambda$ (유효 df) | 매듭 선택 불필요, LOOCV 단축 공식 |
 | 국소 회귀 | span $s$ | 가까운 점만으로 국소 적합 |
 | GAM | 항별 평활 정도 | 변수별 비선형 + 가법, 항별 해석 가능 |
+
+## 참고자료
+
+- James, G., Witten, D., Hastie, T., Tibshirani, R. (2023). *An Introduction to Statistical Learning with Applications in R*, 2nd ed., 7장.
+- 이영미, 데이터마이닝 강의, 전북대학교.

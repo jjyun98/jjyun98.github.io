@@ -448,7 +448,7 @@ delay_chain |>
 | `round(2.5)`가 2 | 짝수로 반올림하는 규칙. 올림이 필요하면 `ceiling` 등을 쓴다 |
 | 구간 경계값이 예상과 다른 쪽에 들어감 | `cut()`은 오른쪽이 닫힘. `right = FALSE` |
 
-## 요약
+## 정리
 
 | 하고 싶은 것 | 코드 |
 |---|---|
@@ -467,5 +467,3 @@ delay_chain |>
 
 - *R for Data Science* (2nd ed.): [12 Logical vectors](https://r4ds.hadley.nz/logicals.html), [13 Numbers](https://r4ds.hadley.nz/numbers.html)
 - [dplyr 공식 문서](https://dplyr.tidyverse.org/)
-
-다음 글: [R4DS - 문자열과 정규표현식](/posts/r4ds-string)

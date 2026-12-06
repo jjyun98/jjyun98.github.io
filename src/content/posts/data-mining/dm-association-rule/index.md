@@ -176,7 +176,7 @@ inspect(head(sort(milk_rules, by = "lift"), 5))
 - 최소 지지도와 신뢰도는 규칙 수를 보면서 조정한다.
 - 거래 수가 적은 조합의 높은 향상도는 우연일 수 있다.
 
-## 요약
+## 정리
 
 | 측도 | 식 | 의미 |
 |---|---|---|
@@ -184,3 +184,8 @@ inspect(head(sort(milk_rules, by = "lift"), 5))
 | 신뢰도 | $P(Y \mid X)$ | $X$가 있을 때 $Y$가 있을 확률 |
 | 향상도 | $P(Y \mid X) / P(Y)$ | 독립일 때보다 몇 배 자주 나타나는가 |
 | Apriori | 빈발하지 않은 집합의 상위 집합은 제외 | 탐색 공간을 줄인다 |
+
+## 참고자료
+
+- 이영미, 데이터마이닝 강의, 전북대학교.
+- Agrawal, R., Srikant, R. (1994). Fast algorithms for mining association rules. *Proceedings of the 20th VLDB Conference*, 487–499.

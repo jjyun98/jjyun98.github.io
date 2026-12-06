@@ -168,7 +168,7 @@ gss_cat |>
 | `as.numeric(f)`가 이상한 숫자 | 값이 아니라 수준 번호가 나온다. 숫자 문자열이면 `as.numeric(as.character(f))` |
 | 모델의 기준 범주가 원하는 것이 아님 | 첫 번째 수준이 기준이다. `fct_relevel(f, "기준")` |
 
-## 요약
+## 정리
 
 | 하고 싶은 것 | 코드 |
 |---|---|
@@ -185,5 +185,3 @@ gss_cat |>
 
 - *R for Data Science* (2nd ed.): [16 Factors](https://r4ds.hadley.nz/factors.html)
 - [forcats 공식 문서](https://forcats.tidyverse.org/)
-
-다음 글: [R4DS - 날짜와 시간](/posts/r4ds-datetime)

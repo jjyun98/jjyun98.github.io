@@ -1,6 +1,6 @@
 ---
 title: '수리통계학 - 정규선형모형'
-published: 2026-11-22
+published: 2026-11-20
 draft: false
 description: '정규벡터의 이차형식과 그 분포(멱등행렬, 독립 조건, 코크란 정리), 일원분산분석 F검정의 가능도비 유도, 비중심 카이제곱·F분포와 검정력, 다중비교, 이원분산분석, 단순·다중 회귀의 최소제곱과 MLE, 회귀계수의 분포, 상관계수 검정을 정리한다.'
 series: '수리통계학'
@@ -8,7 +8,7 @@ seriesOrder: 12
 tags: ['통계학', '수학', '회귀분석', 'R']
 ---
 
-Hogg·McKean·Craig 『Introduction to Mathematical Statistics』 9장을 정리했다. 분산분석과 회귀는 "정규 오차 + 평균이 모수의 일차식"인 같은 모형이다. 두 분석의 검정통계량은 모두 정규벡터의 **이차형식**의 비이고, 그 분포가 카이제곱과 F인 이유를 행렬로 보인다. [11편](/posts/ms-11-optimal-tests)의 가능도비 검정이 여기서 분산분석 F검정이 된다.
+Hogg·McKean·Craig 『Introduction to Mathematical Statistics』 9장을 정리했다. 분산분석과 회귀는 "정규 오차 + 평균이 모수의 일차식"인 같은 모형이다. 두 분석의 검정통계량은 모두 정규벡터의 **이차형식**의 비이고, 그 분포가 카이제곱과 F인 이유를 행렬로 보인다. [11편](/posts/ms-11-optimal-tests)의 가능도비 검정이 여기서 분산분석 F검정이 된다. 같은 결과를 중회귀의 일반선형가설로 넓힌 것은 [회귀분석 5편](/posts/reg-05-quadratic-forms)에 있다.
 
 ```r title="환경 설정"
 library(tidyverse)
@@ -257,7 +257,7 @@ c(r = r, t_from_r = r * sqrt(n - 2) / sqrt(1 - r^2), t_slope = bhat / se_b)
 | 셰페 | 사후에 고른 대비도 보호 | 쌍별 비교만 할 때는 넓음 |
 | 튜키 | 쌍별 비교에 최적 | 쌍별 비교 전용 |
 
-## 요약
+## 정리
 
 | 개념 | 핵심 |
 |---|---|
@@ -272,5 +272,3 @@ c(r = r, t_from_r = r * sqrt(n - 2) / sqrt(1 - r^2), t_slope = bhat / se_b)
 ## 참고자료
 
 - Hogg, R. V., McKean, J. W., & Craig, A. T. *Introduction to Mathematical Statistics* (8th ed.), Chapter 9.
-
-다음 글: [수리통계학 - 비모수 통계와 로버스트 추정](/posts/ms-13-nonparametric)

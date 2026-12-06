@@ -1,6 +1,6 @@
 ---
 title: 'R4DS - 날짜와 시간'
-published: 2022-08-21
+published: 2022-08-20
 draft: false
 description: 'lubridate로 날짜·시간 파싱과 구성요소 추출, 반올림, duration·period·interval의 차이, 시간대를 정리하고 nycflights13 출발 지연을 시간대별로 확인'
 series: 'R for Data Science'
@@ -315,7 +315,7 @@ flights_dt |>
 | 시각이 9시간 어긋남 | 시간대를 지정하지 않으면 UTC다. `tz =` 또는 `with_tz()` |
 | `difftime` 단위가 바뀜 | 간격이 크면 일, 작으면 분으로 단위가 달라진다. `units = "days"` 또는 interval로 나눈다 |
 
-## 요약
+## 정리
 
 | 하고 싶은 것 | 코드 |
 |---|---|
@@ -331,5 +331,3 @@ flights_dt |>
 
 - *R for Data Science* (2nd ed.): [17 Dates and times](https://r4ds.hadley.nz/datetimes.html)
 - [lubridate 공식 문서](https://lubridate.tidyverse.org/)
-
-다음 글: [R4DS - join으로 테이블 합치기](/posts/r4ds-joins)

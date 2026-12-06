@@ -275,7 +275,7 @@ p1 + p2
 | shape 범례에서 범주 하나가 사라짐 | shape는 6개까지만 자동 지정된다 |
 | 범주 순서가 알파벳순 | factor로 순서를 지정한다 ([factor 글](/posts/r4ds-factor)) |
 
-## 요약
+## 정리
 
 | 하고 싶은 것 | 코드 |
 |---|---|
@@ -294,5 +294,3 @@ p1 + p2
 
 - Hadley Wickham, Mine Çetinkaya-Rundel, Garrett Grolemund, *R for Data Science* (2nd ed.): [1 Data visualization](https://r4ds.hadley.nz/data-visualize.html), [9 Layers](https://r4ds.hadley.nz/layers.html)
 - [ggplot2 공식 문서](https://ggplot2.tidyverse.org/), [patchwork](https://patchwork.data-imaginist.com/)
-
-다음 글: [R4DS - dplyr로 데이터 변환하기](/posts/r4ds-dplyr)

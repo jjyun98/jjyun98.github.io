@@ -171,7 +171,7 @@ $$
 \log \frac{P(Y = k \mid X)}{P(Y = K \mid X)} = \beta_{k0} + \beta_{k1} X_1 + \cdots + \beta_{kp} X_p
 $$
 
-R에서는 `nnet::multinom()`으로 적합한다. 다범주에서는 다음 글의 LDA도 자주 쓴다.
+R에서는 `nnet::multinom()`으로 적합한다. 다범주에서는 [분류 글](/posts/dm-classification)의 LDA도 자주 쓴다.
 
 ## 포아송 회귀와 GLM
 
@@ -216,7 +216,7 @@ tibble(hr = 0:23, coef = c(0, coef(fit_pois)[paste0("hr", 1:23)])) |>
 
 연결함수는 선형 예측식 $\eta = \beta_0 + \beta^Tx$를 평균의 허용 범위로 옮긴다. 분산이 평균에 의존하므로 최소제곱 대신 가중치를 반복 갱신하는 최대가능도 추정(IRLS)을 쓴다.
 
-## 요약
+## 정리
 
 | 항목 | 내용 |
 |---|---|
@@ -227,3 +227,8 @@ tibble(hr = 0:23, coef = c(0, coef(fit_pois)[paste0("hr", 1:23)])) |>
 | 평가 | 불균형 자료에서는 정확도보다 민감도·특이도·AUC |
 | 기준값 | 0.5는 관습, 오분류 비용으로 정한다 |
 | GLM | 포아송 회귀(로그 연결)로 횟수 자료까지 같은 틀 |
+
+## 참고자료
+
+- James, G., Witten, D., Hastie, T., Tibshirani, R. (2023). *An Introduction to Statistical Learning with Applications in R*, 2nd ed., 4장.
+- 이영미, 데이터마이닝 강의, 전북대학교.

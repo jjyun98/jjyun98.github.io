@@ -103,7 +103,6 @@ DuckDB의 기본값은 122,880행이다. 파일 하나가 수천만 행이라면
 
 ## 2부: 블록 압축과 ZSTD 레벨
 
-
 1부의 인코딩이 끝난 페이지에 범용 압축기를 한 번 더 건다. Parquet이 정하는 것은 어떤 압축기를 쓸지(Snappy, Gzip, ZSTD 등)까지이고, **압축 레벨은 Parquet이 아니라 압축기 자체의 설정**이다. 같은 ZSTD 레벨이 `.zst` 파일이나 DB 저장에도 똑같이 쓰인다. 예전에는 "속도는 Snappy, 압축률은 Gzip"으로 나눠 골랐지만, Meta의 Yann Collet이 만든 **Zstandard(ZSTD)** 는 레벨 하나로 Snappy에 가까운 속도부터 Gzip보다 높은 압축률까지 고를 수 있어 요즘 가장 많이 쓴다.
 
 ### 7. ZSTD가 압축하는 방식
@@ -176,3 +175,9 @@ COPY (
 - 정렬은 RLE와 Row Group 건너뛰기를 함께 살린다. 첫 키는 조회 패턴으로, 그다음은 고유값이 적은 순으로 고른다.
 - 문자열을 날짜·정수·DECIMAL로 바꾸고, Row Group 크기는 사전 효율과 메모리 사이에서 정한다.
 - ZSTD는 매칭 뒤 Huffman·FSE로 저장한다. 레벨을 올리면 쓰기만 느려지고, 정렬된 Parquet에서는 7~10이면 충분했다.
+
+## 참고자료
+
+- [Apache Parquet Documentation](https://parquet.apache.org/docs/)
+- [DuckDB - Reading and Writing Parquet Files](https://duckdb.org/docs/data/parquet/overview)
+- [Zstandard](https://facebook.github.io/zstd/)

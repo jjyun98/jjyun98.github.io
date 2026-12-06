@@ -1,6 +1,6 @@
 ---
 title: '수리통계학 - 주요 분포'
-published: 2026-11-22
+published: 2026-11-12
 draft: false
 description: '이항·음이항·다항·초기하분포, 포아송 과정과 포아송분포, 감마·지수·카이제곱·베타분포, 정규분포와 다변량정규분포의 선형변환·조건부분포, t분포와 F분포, 정규표본의 표본평균과 표본분산에 대한 Student 정리, 혼합분포를 정리한다.'
 series: '수리통계학'
@@ -51,7 +51,7 @@ $$
 p(x) = \frac{\lambda^x e^{-\lambda}}{x!}, \quad x = 0, 1, \dots, \qquad M(t) = \exp[\lambda(e^t - 1)]
 $$
 
-$M'(0) = \lambda$, $M''(0) = \lambda^2 + \lambda$이므로 **평균과 분산이 모두 $\lambda$**다.
+$M'(0) = \lambda$, $M''(0) = \lambda^2 + \lambda$이므로 **평균과 분산이 모두 $\lambda$다**.
 
 포아송분포는 **포아송 과정**에서 나온다. 길이 $w$인 구간에서 사건이 일어나는 횟수를 $X$라 하고 다음을 가정한다.
 
@@ -296,7 +296,7 @@ $q = 1 - p$다. 분포 사이의 관계는 다음과 같다.
 | 카이제곱 비 → F | 독립, 각각 자유도로 나눔 |
 | 포아송-감마 혼합 → 음이항 | 발생률이 감마분포 |
 
-## 요약
+## 정리
 
 | 개념 | 핵심 |
 |---|---|
@@ -312,5 +312,3 @@ $q = 1 - p$다. 분포 사이의 관계는 다음과 같다.
 ## 참고자료
 
 - Hogg, R. V., McKean, J. W., & Craig, A. T. *Introduction to Mathematical Statistics* (8th ed.), Chapter 3.
-
-다음 글: [수리통계학 - 점추정, 신뢰구간, 순서통계량](/posts/ms-05-estimation-intervals)

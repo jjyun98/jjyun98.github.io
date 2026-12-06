@@ -342,7 +342,7 @@ diamonds |>
 | `across()`에 `{{ }}`를 안 씀 | 열을 고르는 인자도 `{{ }}`로 감싼다 |
 | 함수 결과가 이상한 열 이름 | `summarise(mean = ...)`처럼 이름을 직접 준다 |
 
-## 요약
+## 정리
 
 | 하고 싶은 것 | 코드 |
 |---|---|
@@ -356,5 +356,3 @@ diamonds |>
 
 - *R for Data Science* (2nd ed.): [25 Functions](https://r4ds.hadley.nz/functions.html)
 - [tidyverse 스타일 가이드](https://style.tidyverse.org/)
-
-다음 글: [R4DS - 반복: across와 map](/posts/r4ds-iteration)

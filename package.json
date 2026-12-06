@@ -63,5 +63,12 @@
     "prettier": "3.6.2",
     "prettier-plugin-astro": "0.14.1",
     "sass-embedded": "^1.92.1"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.5.1": true,
+    "@tailwindcss/oxide@4.1.13": true,
+    "esbuild@0.25.6": true,
+    "fsevents@2.3.3": true,
+    "sharp@0.33.5": true
   }
 }

@@ -292,7 +292,7 @@ base 그래픽은 그림을 바로 그리고 끝나며 객체를 남기지 않�
 - 함수 안에서 `sapply()`를 써서 입력에 따라 결과 형태가 바뀐다. `vapply()`를 쓴다.
 - `for`에서 결과를 매번 이어 붙인다. 그릇을 미리 만든다.
 
-## 요약
+## 정리
 
 | 도구 | 핵심 |
 |---|---|
@@ -305,5 +305,3 @@ base 그래픽은 그림을 바로 그리고 끝나며 객체를 남기지 않�
 ## 참고자료
 
 - [R for Data Science (2e) - A field guide to base R](https://r4ds.hadley.nz/base-r)
-
-다음 글: [R4DS - Quarto로 분석 보고서 쓰기](/posts/r4ds-quarto)

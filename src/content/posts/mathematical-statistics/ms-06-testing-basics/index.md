@@ -1,6 +1,6 @@
 ---
 title: '수리통계학 - 가설검정의 기초'
-published: 2026-11-22
+published: 2026-11-14
 draft: false
 description: '귀무가설과 대립가설, 기각역, 제1·2종 오류, 검정의 크기와 검정력 함수, 신뢰구간과 검정의 쌍대성, p값의 정의와 분포, 피어슨 카이제곱 적합도·독립성 검정, 몬테카를로 방법과 채택-기각 알고리즘, 부트스트랩 신뢰구간과 검정을 정리한다.'
 series: '수리통계학'
@@ -219,7 +219,7 @@ c(median = median(x), boot_se = sd(boot_med), quantile(boot_med, c(0.025, 0.975)
 | 적합도 대 독립성 검정 | 한 다항분포의 확률 벡터, 자유도 $k - 1 - q$ | 분할표의 행·열 독립, 자유도 $(r-1)(c-1)$ |
 | 몬테카를로 대 부트스트랩 | 알려진 모형 $F$에서 난수 생성 | 경험분포 $\hat F_n$에서 복원추출 |
 
-## 요약
+## 정리
 
 | 개념 | 핵심 |
 |---|---|
@@ -234,5 +234,3 @@ c(median = median(x), boot_se = sd(boot_med), quantile(boot_med, c(0.025, 0.975)
 ## 참고자료
 
 - Hogg, R. V., McKean, J. W., & Craig, A. T. *Introduction to Mathematical Statistics* (8th ed.), Chapter 4.5–4.9.
-
-다음 글: [수리통계학 - 극한분포와 중심극한정리](/posts/ms-07-limiting-distributions)

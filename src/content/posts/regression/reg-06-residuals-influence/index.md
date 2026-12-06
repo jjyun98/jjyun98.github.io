@@ -1,6 +1,6 @@
 ---
 title: '회귀분석 - 잔차와 영향력 측도'
-published: 2026-11-29
+published: 2026-11-20
 draft: false
 description: '지렛값의 성질, 내적·외적 스튜던트화 잔차와 그 분포, 관측값 하나를 지웠을 때의 회귀계수와 오차분산 공식(삭제 공식)의 증명, 평균이동 이상점 모형과 본페로니 이상점 검정, PRESS, 쿡의 거리·DFFITS·DFBETAS·COVRATIO의 정의와 해석을 정리한다.'
 series: '회귀분석'
@@ -242,7 +242,7 @@ abline(h = 4 / n, lty = 2)
 | DFBETAS | $(b_j - b_{j(i)})/(s_{(i)}\sqrt{c_{jj}})$ | 계수 하나의 변화 | $> 2/\sqrt n$ |
 | COVRATIO | $(s_{(i)}^2/s^2)^p/(1 - h_{ii})$ | 추정 정밀도의 변화 | $\lvert\cdot - 1\rvert > 3p/n$ |
 
-## 요약
+## 정리
 
 - 지렛값은 설명변수만의 함수이고, 합이 $p$, 범위가 $[1/n, 1]$인 마할라노비스 거리다.
 - 삭제 공식 $\mathbf{b} - \mathbf{b}_{(i)} = (\mathbf{X}'\mathbf{X})^{-1}\mathbf{x}_ie_i/(1 - h_{ii})$로 모든 삭제 진단을 한 번의 적합에서 계산한다.

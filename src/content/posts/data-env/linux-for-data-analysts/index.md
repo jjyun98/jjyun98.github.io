@@ -1,6 +1,6 @@
 ---
 title: '데이터 분석가를 위한 리눅스: 왜 쓰는가와 격리 환경 세 가지'
-published: 2026-11-16
+published: 2026-11-02
 draft: false
 description: '실무 데이터 환경이 리눅스 위에서 돌아가는 이유, 가상 머신·컨테이너·파이썬 가상환경이 각각 무엇을 격리하는지, 매일 쓰는 기본 명령어를 정리했다.'
 series: '데이터 분석 환경'
@@ -8,7 +8,7 @@ seriesOrder: 1
 tags: ['데이터 엔지니어링']
 ---
 
-개인 노트북에서 Jupyter로 분석하다가 실무 서버에 들어가면 마우스 없이 명령어를 입력하는 리눅스 터미널을 먼저 만난다. 이 글은 데이터 분석가가 리눅스를 알아야 하는 이유와, 처음에 가장 헷갈리는 **가상 머신, 컨테이너, 파이썬 가상환경**의 차이를 정리한다. Windows에서 리눅스를 쓰는 방법은 다음 글 [WSL2](/posts/wsl2-for-data-analysis)에서 다룬다.
+개인 노트북에서 Jupyter로 분석하다가 실무 서버에 들어가면 마우스 없이 명령어를 입력하는 리눅스 터미널을 먼저 만난다. 이 글은 데이터 분석가가 리눅스를 알아야 하는 이유와, 처음에 가장 헷갈리는 **가상 머신, 컨테이너, 파이썬 가상환경**의 차이를 정리한다. Windows에서 리눅스를 쓰는 방법은 [WSL2 글](/posts/wsl2-for-data-analysis)에서 다룬다.
 
 ## 1. 리눅스란
 
@@ -84,3 +84,8 @@ tags: ['데이터 엔지니어링']
 - VM은 OS 전체, 컨테이너는 애플리케이션과 실행 환경, 파이썬 가상환경은 패키지 폴더만 격리한다. 아래로 갈수록 가볍다.
 - 실무 구조는 리눅스 → Docker → `uv`/`venv` 순서로 쌓인다.
 - 큰 파일은 열지 말고 `head`, `tail`, `wc -l`로 먼저 확인한다.
+
+## 참고자료
+
+- [Docker Docs - What is Docker?](https://docs.docker.com/get-started/docker-overview/)
+- [Python Docs - venv](https://docs.python.org/3/library/venv.html)

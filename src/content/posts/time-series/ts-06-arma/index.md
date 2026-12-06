@@ -259,9 +259,14 @@ ARMA(1,1)은 SACF와 SPACF 모두 절단되지 않고 줄어든다. 표본에서
 
 AR과 MA는 ACF와 PACF의 역할이 서로 뒤바뀐 쌍대 관계다. 순수 AR이나 MA는 한쪽 함수의 절단점으로 차수를 정할 수 있지만, ARMA는 두 함수가 모두 감소하므로 절단점이 없다. 그래서 ARMA의 차수는 [8편](/posts/ts-08-model-fitting)의 정보 기준이나 과대적합 진단으로 정한다. 모수 절약 측면에서는, 높은 차수의 AR이나 MA로 근사해야 하는 구조를 낮은 차수의 ARMA로 표현할 수 있다는 것이 ARMA의 장점이다.
 
-## 요약
+## 정리
 
 - AR($p$): $\phi(B)(Z_t-\mu)=\epsilon_t$, 정상 조건은 근이 단위원 밖, AR(1)은 $\rho_k=\phi^k$이고 PACF는 시차 $p$ 이후 0이다.
 - MA($q$): $Z_t-\mu=\theta(B)\epsilon_t$, 항상 정상이고 가역 조건이 필요하다. MA(1)은 $\rho_1=-\theta/(1+\theta^2)$이고 ACF는 시차 $q$ 이후 0이다.
 - ARMA(1,1): $\rho_1=(\phi-\theta)(1-\phi\theta)/(1+\theta^2-2\phi\theta)$, $\rho_k=\phi\rho_{k-1}$ $(k\ge2)$. ACF와 PACF 모두 절단되지 않아 차수는 정보 기준으로 정한다.
 - 혼동 주의: 교재의 $\theta$는 빼는 형태라 R에서 `ma = -theta`. $\theta$와 $1/\theta$는 같은 $\rho_1$을 주므로 $|\theta|<1$인 가역해를 고른다.
+
+## 참고자료
+
+- 조신섭·손영숙·성병찬, 『SAS/ETS를 이용한 시계열분석』, 6장.
+- 이영미, 시계열분석 강의, 전북대학교.

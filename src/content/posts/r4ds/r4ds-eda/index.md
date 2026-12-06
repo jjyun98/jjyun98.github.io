@@ -177,7 +177,7 @@ p1 + p2 + p3
 | 그룹 비교에서 큰 그룹만 두드러짐 | 개수 기준이라서. `after_stat(density)`나 상자그림 |
 | 두 변수 관계를 그대로 인과로 해석 | 제3의 변수(예: 크기)가 섞여 있을 수 있다 |
 
-## 요약
+## 정리
 
 | 질문 | 코드 |
 |---|---|
@@ -193,5 +193,3 @@ p1 + p2 + p3
 ## 참고자료
 
 - *R for Data Science* (2nd ed.): [10 Exploratory data analysis](https://r4ds.hadley.nz/EDA.html)
-
-다음 글: [R4DS - 그래프 다듬기: 라벨, 스케일, 테마](/posts/r4ds-communication)

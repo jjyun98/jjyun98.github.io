@@ -19,7 +19,7 @@ tags: ['데이터 전처리', 'Python']
 | CR | Carriage Return | `\r` | `0x0D` (13) | 인자 헤드를 현재 줄의 맨 왼쪽으로 되돌린다 |
 | LF | Line Feed | `\n` | `0x0A` (10) | 종이를 한 줄 올린다 |
 
-타자기에서는 줄 처음으로 돌아가는 동작과 다음 줄로 넘기는 동작이 따로였다. 다음 줄 맨 앞에서 쓰려면 CR 다음에 LF를 보내야 했고, 이것이 **CRLF(`\r\n`)**다.
+타자기에서는 줄 처음으로 돌아가는 동작과 다음 줄로 넘기는 동작이 따로였다. 다음 줄 맨 앞에서 쓰려면 CR 다음에 LF를 보내야 했고, 이것이 **CRLF(`\r\n`)다**.
 
 ![CR은 헤드를 같은 줄 맨 왼쪽으로 되돌리고, LF는 가로 위치를 유지한 채 종이를 한 줄 올리며, CRLF는 둘을 합쳐 다음 줄 맨 앞으로 이동한다](./figures/fig-crlf-typewriter.svg)
 
@@ -99,6 +99,11 @@ grep -c $'\r' merged.csv            # \r이 들어 있는 줄 수
 ## 정리
 
 1. **핵심은 일관성이다.** CRLF냐 LF냐보다, 한 파일 안(헤더와 본문)과 데이터셋 전체가 같은 줄바꿈을 쓰는 것이 중요하다.
-2. **엑셀 호환까지 고려하면 `UTF-8 BOM + LF`**가 무난하다. 분석 파이프라인 전용이면 BOM 없는 `UTF-8 + LF`도 좋다.
+2. **엑셀 호환까지 고려하면 `UTF-8 BOM + LF`가** 무난하다. 분석 파이프라인 전용이면 BOM 없는 `UTF-8 + LF`도 좋다.
 3. **CSV를 쓸 때 줄바꿈을 정규화한다.** `csv.writer(..., lineterminator="\n")`를 명시하고, 헤더를 복사할 때는 `header.rstrip("\r\n") + "\n"`으로 끝을 맞춘다.
 4. **크고 오래 보관할 데이터는 Parquet으로 바꾼다.** 줄바꿈, 인용부호, 인코딩 파싱 문제가 아예 없다([Parquet 압축](/posts/parquet-compression-sorting) 글).
+
+## 참고자료
+
+- [RFC 4180 - Common Format and MIME Type for Comma-Separated Values (CSV) Files](https://www.rfc-editor.org/rfc/rfc4180)
+- [Unicode FAQ - UTF-8, UTF-16, UTF-32 & BOM](https://www.unicode.org/faq/utf_bom.html)

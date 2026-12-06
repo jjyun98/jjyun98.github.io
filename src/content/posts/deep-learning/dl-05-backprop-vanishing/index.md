@@ -167,7 +167,7 @@ torch.nn.utils.clip_grad_norm_(net.parameters(), max_norm=1.0)   # 기울기 자
 optimizr.step()
 ```
 
-## 요약
+## 정리
 
 | 질문 | 답 |
 |---|---|

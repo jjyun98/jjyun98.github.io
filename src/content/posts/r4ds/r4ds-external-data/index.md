@@ -258,7 +258,7 @@ SQL을 쓸 수 있으면 `dbGetQuery()`로 직접 써도 되고, `show_query()`�
 - 큰 테이블 전체를 `collect()`해 메모리가 부족해진다. 필터와 요약을 먼저 한다.
 - 비밀번호를 코드에 적는다. 환경변수나 키체인을 쓴다.
 
-## 요약
+## 정리
 
 | 작업 | 함수 |
 |---|---|
@@ -273,5 +273,3 @@ SQL을 쓸 수 있으면 `dbGetQuery()`로 직접 써도 되고, `show_query()`�
 - [R for Data Science (2e) - Spreadsheets](https://r4ds.hadley.nz/spreadsheets)
 - [R for Data Science (2e) - Databases](https://r4ds.hadley.nz/databases)
 - [R for Data Science (2e) - Arrow](https://r4ds.hadley.nz/arrow)
-
-다음 글: [R4DS - 계층형 자료와 웹 스크래핑](/posts/r4ds-hierarchical-web)

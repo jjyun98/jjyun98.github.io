@@ -291,3 +291,8 @@ ggplot(tern, aes(u, v)) +
 | CCD | 요인점 + 축점 + 중심점, $\alpha = F^{1/4}$이면 회전성 | $k = 2$, $\alpha = 1.414$ |
 | Box-Behnken | 꼭짓점 없는 3수준 계획, 정상점이 영역 밖이면 외삽 | 악취: 정상점 $x_3 = 1.77$, 경계 $x_3 = 1$에서 −48.4 |
 | 혼합물 실험 | $\sum x_i = 1$, Scheffé 모형(절편 없음) | 산화제 0.45, 연료 0.55 |
+
+## 참고자료
+
+- 학부 실험계획법 강의 교재, 9장.
+- Montgomery, D. C. *Design and Analysis of Experiments*. Wiley.
