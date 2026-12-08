@@ -207,6 +207,37 @@ article img {
     }
   }
 
+  /* :::compare 좌우 코드 비교. 넓은 화면에서는 본문 폭보다 넓게 펼친다. */
+  div.compare {
+    @apply my-8 grid gap-x-4 gap-y-0 grid-cols-1;
+
+    div.compare-col {
+      @apply min-w-0;
+    }
+
+    div.expressive-code {
+      @apply my-3;
+    }
+
+    @media (min-width: 900px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: min(1160px, calc(100vw - 3rem));
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-inline: 0 !important;
+    }
+
+    /* xl부터는 오른쪽에 목차가 붙으므로 본문 오른쪽 끝에 맞추고 왼쪽으로만 넓힌다 */
+    @media (min-width: 1280px) {
+      --compare-w: min(1160px, calc(50% + 50vw - 1.5rem));
+      width: var(--compare-w);
+      left: auto;
+      transform: none;
+      margin-left: calc(100% - var(--compare-w)) !important;
+    }
+  }
+
   h1,
   h2,
   h3,

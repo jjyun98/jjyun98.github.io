@@ -26,6 +26,7 @@ import rehypeKatex from 'rehype-katex' /* again, for latex math support */
 import remarkGemoji from './src/plugins/remark-gemoji' /* for shortcode emoji support */
 import rehypePixelated from './src/plugins/rehype-pixelated' /* Custom plugin to handle pixelated images */
 import rehypeMathHeadings from './src/plugins/rehype-math-headings' /* TOC에 수식 구분자 유지 */
+import remarkCompare from './src/plugins/remark-compare' /* :::compare 좌우 코드 비교 */
 import rehypeTableWrapper from './src/plugins/rehype-table-wrapper' /* 모바일 표 가로 스크롤 래퍼 */
 import sasGrammar from './src/plugins/sas.tmLanguage.json' /* Shiki 내장 SAS 문법은 주석만 칠해서 직접 정의 */
 
@@ -44,6 +45,7 @@ export default defineConfig({
       remarkDirective,
       remarkGithubCard,
       remarkAdmonitions,
+      remarkCompare,
       [remarkCharacterDialogue, { characters: siteConfig.characters }],
       remarkUnknownDirectives,
       remarkMath,
