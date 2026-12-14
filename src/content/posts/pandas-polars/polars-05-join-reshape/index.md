@@ -34,7 +34,7 @@ pandas의 `merge`가 polars의 `join`이다. 인자 이름이 조금 다르다.
 | | pandas `merge` | polars `join` |
 |---|---|---|
 | 키 | `on=`, `left_on=`, `right_on=` | 같다 |
-| 방식 | `how="inner"/"left"/"right"/"outer"/"cross"` | `how="inner"/"left"/"right"/"full"/"cross"/"semi"/"anti"` |
+| 방식 | `how=`: `"inner"`, `"left"`, `"right"`, `"outer"`, `"cross"` | `how=`: `"inner"`, `"left"`, `"right"`, `"full"`, `"cross"`, `"semi"`, `"anti"` |
 | 겹치는 열 이름 | `suffixes=("_x", "_y")` | `suffix="_right"` (오른쪽에만 붙는다) |
 | 관계 검증 | `validate="m:1"` | `validate="m:1"` |
 | 결측 키끼리 맞추기 | 기본으로 맞춘다 | `nulls_equal=True`를 줘야 맞춘다 |
@@ -278,7 +278,7 @@ j["temp"].null_count()
 
 | | pandas `merge_asof` | polars `join_asof` |
 |---|---|---|
-| 방향 | `direction="backward"/"forward"/"nearest"` | `strategy="backward"/"forward"/"nearest"` |
+| 방향 | `direction=`: `"backward"`, `"forward"`, `"nearest"` | `strategy=`: `"backward"`, `"forward"`, `"nearest"` |
 | 그룹 키 | `by=` | `by=` |
 | 허용 범위 | `tolerance=pd.Timedelta("2h")` | `tolerance="2h"` |
 | 정확히 같은 시각 허용 | `allow_exact_matches=True` | `allow_exact_matches=True` |

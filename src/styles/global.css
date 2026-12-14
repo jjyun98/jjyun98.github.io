@@ -117,10 +117,44 @@ article img {
 }
 
 .prose {
-  @apply text-[17px]/[1.8];
+  @apply text-[15.5px]/[1.75] md:text-[17px]/[1.8];
+
+  /* 모바일(md 미만)은 제목·표·코드도 본문에 맞춰 한 단계씩 줄인다 */
+  @media (width < 48rem) {
+    h1 {
+      font-size: 1.4rem !important;
+    }
+    h2 {
+      font-size: 1.3rem !important;
+    }
+    h3 {
+      font-size: 1.15rem !important;
+    }
+    h4 {
+      font-size: 1.05rem !important;
+    }
+    div.expressive-code pre,
+    div.expressive-code pre code,
+    div.expressive-code .ec-line,
+    div.expressive-code .ec-line .code,
+    div.expressive-code span.title {
+      font-size: 0.8rem !important;
+    }
+  }
 
   code:not(.expressive-code code) {
-    @apply text-sm text-foreground/90 bg-foreground/5 px-2 py-1 rounded-lg whitespace-nowrap;
+    @apply text-[13px] md:text-sm text-foreground/90 bg-foreground/5 px-1.5 md:px-2 py-0.5 md:py-1 rounded-lg box-decoration-clone md:whitespace-nowrap;
+  }
+
+  /* 표 칸 안의 코드는 공백에서 줄을 바꿔 표가 본문 폭을 넘지 않게 한다 */
+  td code:not(.expressive-code code) {
+    @apply max-md:text-[12px] max-md:px-1 md:whitespace-normal;
+  }
+
+  /* 공백 없는 긴 토큰도 칸 안에서 끊어 표가 화면 폭 안에 들어오게 한다 */
+  th,
+  td {
+    overflow-wrap: anywhere;
   }
 
   & > *:not(div.expressive-code, img, figure, video, hr, blockquote, aside),
@@ -207,9 +241,9 @@ article img {
     }
   }
 
-  /* :::compare 좌우 코드 비교. 넓은 화면에서는 본문 폭보다 넓게 펼친다. */
+  /* :::compare 코드 비교. 화면 폭과 관계없이 본문 폭 안에서 pandas → polars 순으로 위아래로 쌓는다. */
   div.compare {
-    @apply my-8 grid gap-x-4 gap-y-0 grid-cols-1;
+    @apply my-8 flex flex-col gap-2;
 
     div.compare-col {
       @apply min-w-0;
@@ -217,24 +251,6 @@ article img {
 
     div.expressive-code {
       @apply my-3;
-    }
-
-    @media (min-width: 900px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      width: min(1160px, calc(100vw - 3rem));
-      position: relative;
-      left: 50%;
-      transform: translateX(-50%);
-      margin-inline: 0 !important;
-    }
-
-    /* xl부터는 오른쪽에 목차가 붙으므로 본문 오른쪽 끝에 맞추고 왼쪽으로만 넓힌다 */
-    @media (min-width: 1280px) {
-      --compare-w: min(1160px, calc(50% + 50vw - 1.5rem));
-      width: var(--compare-w);
-      left: auto;
-      transform: none;
-      margin-left: calc(100% - var(--compare-w)) !important;
     }
   }
 
@@ -589,6 +605,55 @@ article img {
 
     & > table {
       @apply my-0;
+    }
+  }
+
+  /* 모바일(md 미만): 표의 각 행을 카드로 위아래로 쌓고, 칸마다 열 이름(data-label)을 붙인다 */
+  @media (width < 48rem) {
+    .table-wrapper {
+      @apply overflow-x-visible;
+
+      & > table,
+      & tbody,
+      & tr,
+      & td {
+        display: block;
+        width: 100%;
+      }
+
+      & > table {
+        @apply border-0 text-[14px]/[1.6];
+      }
+
+      /* 머리글은 화면에서만 숨기고 스크린 리더에는 남긴다 */
+      & thead {
+        @apply sr-only;
+      }
+
+      & tr {
+        @apply border-2 border-foreground/25 rounded-xl px-3.5 py-1.5 mb-3;
+      }
+
+      & tr:last-child {
+        @apply mb-0;
+      }
+
+      & td {
+        @apply border-0 px-0 py-1.5 text-left!;
+      }
+
+      & td + td {
+        @apply border-t border-foreground/10;
+      }
+
+      & td[data-label]::before {
+        content: attr(data-label);
+        @apply block text-[12px] font-semibold text-foreground/55 mb-0.5;
+      }
+
+      & td.row-head {
+        @apply font-semibold text-heading3;
+      }
     }
   }
 
