@@ -3,9 +3,9 @@ import type { Plugin } from 'unified'
 import { visit } from 'unist-util-visit'
 
 /**
- * `:::compare` 컨테이너 안의 내용을 좌우 두 열로 나눈다.
+ * `:::compare` 컨테이너 안의 내용을 열(compare-col)로 나눈다. 열은 위아래로 쌓인다.
  * title이 붙은 코드 블록(예: ```python title="pandas")을 만날 때마다 새 열을 시작하므로
- * 코드 블록 바로 뒤의 출력 블록은 같은 열에 남는다. 좁은 화면에서는 위아래로 쌓인다.
+ * 코드 블록 바로 뒤의 출력 블록은 같은 열에 남는다.
  */
 const remarkCompare: Plugin<[], Root> = () => (tree) => {
   visit(tree, (node, index, parent) => {
