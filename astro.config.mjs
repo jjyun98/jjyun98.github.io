@@ -28,6 +28,7 @@ import rehypePixelated from './src/plugins/rehype-pixelated' /* Custom plugin to
 import rehypeMathHeadings from './src/plugins/rehype-math-headings' /* TOC에 수식 구분자 유지 */
 import remarkCompare from './src/plugins/remark-compare' /* :::compare 좌우 코드 비교 */
 import rehypeTableWrapper from './src/plugins/rehype-table-wrapper' /* 모바일 표 가로 스크롤 래퍼 */
+import { pluginLanguageLabel } from './src/plugins/ec-language-label' /* 코드 블록 언어 표기 */
 import sasGrammar from './src/plugins/sas.tmLanguage.json' /* Shiki 내장 SAS 문법은 주석만 칠해서 직접 정의 */
 
 // https://astro.build/config
@@ -87,7 +88,7 @@ export default defineConfig({
         showLineNumbers: false,
         wrap: false,
       },
-      plugins: [pluginLineNumbers()],
+      plugins: [pluginLineNumbers(), pluginLanguageLabel()],
       shiki: {
         langs: [sasGrammar],
       },
