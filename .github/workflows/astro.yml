@@ -71,6 +71,10 @@ jobs:
           ${{ steps.detect-package-manager.outputs.runner }} astro build \
             --site "${{ steps.pages.outputs.origin }}" \
             --base "${{ steps.pages.outputs.base_path }}"
+      # 글이 누락된 채로 배포되지 않도록 원본 글과 빌드 결과를 대조한다
+      - name: Check built posts
+        run: node scripts/check-built-posts.mjs
+        working-directory: ${{ env.BUILD_PATH }}
       - name: Build Pagefind Index
         run: |
           ${{ steps.detect-package-manager.outputs.runner }} pagefind --site dist
