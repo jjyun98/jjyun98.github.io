@@ -225,6 +225,44 @@ article img {
         }
       }
 
+      /* 언어 표기(ec-language-label.ts). 제목이 없으면 코드 위에 얇은 줄로, 있으면 제목 줄 왼쪽에 놓는다 */
+      span.lang-label {
+        @apply text-foreground/60 text-[11px] leading-none select-none;
+        font-family: var(--default-mono-font-family);
+      }
+
+      &.has-lang:not(.has-title, .is-terminal) {
+        figcaption {
+          @apply block;
+          padding: 12px var(--ec-codePadInl) 0 !important;
+          line-height: 1;
+        }
+
+        span.lang-label {
+          @apply block;
+        }
+
+        & > pre > code {
+          padding-block-start: 8px;
+        }
+      }
+
+      &.has-title span.lang-label,
+      &.is-terminal span.lang-label {
+        @apply absolute top-1/2 -translate-y-1/2 z-1;
+        left: var(--ec-codePadInl);
+      }
+
+      /* 터미널은 왼쪽 점 세 개 다음에 놓는다 */
+      &.is-terminal span.lang-label {
+        left: calc(var(--ec-uiPadInl) + 2.1rem + 10px);
+      }
+
+      /* 제목이 언어 표기와 겹치지 않게 양쪽을 비운다 */
+      &.has-lang.has-title:not(.is-terminal) figcaption span.title {
+        padding: 0 72px !important;
+      }
+
       & > pre {
         border-radius: 10px !important;
         border: none !important;
