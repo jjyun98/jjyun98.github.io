@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "pagefind --site dist",
+    "postinstall": "patch-package",
+    "postbuild": "node scripts/check-built-posts.mjs && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
     "format": "prettier --write ."
@@ -60,6 +61,7 @@
     "@types/markdown-it": "^14.1.2",
     "@types/sanitize-html": "^2.16.0",
     "pagefind": "^1.4.0",
+    "patch-package": "^8.0.1",
     "prettier": "3.6.2",
     "prettier-plugin-astro": "0.14.1",
     "sass-embedded": "^1.92.1"

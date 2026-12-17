@@ -1,0 +1,73 @@
+diff --git a/node_modules/astro/dist/content/mutable-data-store.js b/node_modules/astro/dist/content/mutable-data-store.js
+index d8ec675..066b20b 100644
+--- a/node_modules/astro/dist/content/mutable-data-store.js
++++ b/node_modules/astro/dist/content/mutable-data-store.js
+@@ -192,32 +192,40 @@ ${lines.join(",\n")}]);
+       this.#maybeResolveSavePromise();
+     }, SAVE_DEBOUNCE_MS);
+   }
+-  #writing = /* @__PURE__ */ new Set();
+-  #pending = /* @__PURE__ */ new Set();
+-  async #writeFileAtomic(filePath, data, depth = 0) {
+-    if (depth > MAX_DEPTH) {
+-      return;
+-    }
++  // filePath -> promise of the write in progress
++  #writing = /* @__PURE__ */ new Map();
++  // filePath -> latest data requested while a write was in progress
++  #pending = /* @__PURE__ */ new Map();
++  #writeFileAtomic(filePath, data) {
+     const fileKey = filePath.toString();
+-    if (this.#writing.has(fileKey)) {
+-      this.#pending.add(fileKey);
+-      return;
++    const inProgress = this.#writing.get(fileKey);
++    if (inProgress) {
++      // Keep the newest data (not the data of the write in progress) and wait until it is flushed
++      this.#pending.set(fileKey, data);
++      return inProgress;
+     }
+-    this.#writing.add(fileKey);
++    const promise = this.#flushFile(filePath, fileKey, data);
++    this.#writing.set(fileKey, promise);
++    return promise;
++  }
++  async #flushFile(filePath, fileKey, data) {
+     const tempFile = filePath instanceof URL ? new URL(`${filePath.href}.tmp`) : `${filePath}.tmp`;
+     try {
+-      const oldData = await fs.readFile(filePath, "utf-8").catch(() => "");
+-      if (oldData === data) {
+-        return;
++      while (true) {
++        const oldData = await fs.readFile(filePath, "utf-8").catch(() => "");
++        if (oldData !== data) {
++          await fs.writeFile(tempFile, data);
++          await fs.rename(tempFile, filePath);
++        }
++        if (!this.#pending.has(fileKey)) {
++          return;
++        }
++        data = this.#pending.get(fileKey);
++        this.#pending.delete(fileKey);
+       }
+-      await fs.writeFile(tempFile, data);
+-      await fs.rename(tempFile, filePath);
+     } finally {
++      this.#pending.delete(fileKey);
+       this.#writing.delete(fileKey);
+-      if (this.#pending.has(fileKey)) {
+-        this.#pending.delete(fileKey);
+-        await this.#writeFileAtomic(filePath, data, depth + 1);
+-      }
+     }
+   }
+   scopedStore(collectionName) {
+@@ -325,6 +333,8 @@ ${lines.join(",\n")}]);
+   }
+   async writeToDisk() {
+     if (!this.#dirty) {
++      // The latest data may still be on its way to disk
++      await this.#writing.get(this.#file?.toString());
+       return;
+     }
+     if (!this.#file) {
