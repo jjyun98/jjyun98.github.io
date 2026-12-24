@@ -89,7 +89,7 @@ python convert.py
 if errorlevel 1 echo [ERROR] exit code %errorlevel%
 ```
 
-`if errorlevel 1`은 "1과 같다"가 아니라 **"1 이상이다"**라는 뜻이다. `&&`(앞이 성공하면 실행)와 `||`(앞이 실패하면 실행)로도 같은 분기를 쓸 수 있다.
+`if errorlevel 1`은 "1과 같다"가 아니라 **"1 이상이다"라는** 뜻이다. `&&`(앞이 성공하면 실행)와 `||`(앞이 실패하면 실행)로도 같은 분기를 쓸 수 있다.
 
 ## 변수와 인자
 

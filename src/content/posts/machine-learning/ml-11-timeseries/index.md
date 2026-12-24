@@ -8,7 +8,7 @@ seriesOrder: 11
 tags: ['기계학습', '시계열', '데이터 전처리', 'Python']
 ---
 
-**시계열 예측**(time series forecasting)은 과거의 관측값 $y_1, \dots, y_T$로 미래 값 $y_{T+1}, \dots, y_{T+h}$를 예측하는 문제다. 지금까지의 예측이 설명변수에서 반응변수로 가는 사상 $X \to y$를 배우는 것이었다면, 시계열 예측은 $y_{\text{과거}} \to y_{\text{미래}}$를 배운다. ARIMA 같은 통계 모형으로 같은 문제를 푸는 방법은 [시계열 분석 - 예측](/posts/ts-09-forecasting)과 [시계열 분석 - 계절형 ARIMA 모형](/posts/ts-10-seasonal-arima)에 있다. 이 글은 [앞 글](/posts/ml-10-autogluon)의 AutoGluon을 시계열에 쓰는 법과, 시간에서 특징을 뽑아 표 자료의 회귀로 바꾸는 방법을 정리한다.
+**시계열 예측**(time series forecasting)은 과거의 관측값 $y_1, \dots, y_T$로 미래 값 $y_{T+1}, \dots, y_{T+h}$를 예측하는 문제다. 지금까지의 예측이 설명변수에서 반응변수로 가는 사상 $X \to y$를 배우는 것이었다면, 시계열 예측은 $y_{\text{과거}} \to y_{\text{미래}}$를 배운다. ARIMA 같은 통계 모형으로 같은 문제를 푸는 방법은 [시계열 분석 - 예측](/posts/ts-09-forecasting)과 [시계열 분석 - 계절형 ARIMA 모형](/posts/ts-10-seasonal-arima)에 있다. 이 글은 [AutoML 글](/posts/ml-10-autogluon)의 AutoGluon을 시계열에 쓰는 법과, 시간에서 특징을 뽑아 표 자료의 회귀로 바꾸는 방법을 정리한다.
 
 ## 표 자료와 무엇이 다른가
 
@@ -83,7 +83,7 @@ pred = predictr.predict(ts_train)     # 학습 자료의 다음 76일
 | 표 모형 | RecursiveTabular, DirectTabular | 시차 값과 날짜 특징을 만들어 LightGBM으로 회귀 |
 | 사전학습 모형 | Chronos2, Toto2 | 대량의 시계열로 미리 학습한 트랜스포머, 이 자료로는 학습하지 않고 바로 예측 |
 
-평가지표는 기본값이 **WQL**(weighted quantile loss)이다. 분위수 0.1 ~ 0.9 각각에 대한 분위수 손실을 합해 실제 값의 크기로 나눈 것으로, 점 예측의 정확도와 예측구간의 보정을 함께 본다. 작을수록 좋고, AutoGluon은 앞 글처럼 부호를 바꿔 보고한다. (아래 표에서는 해석이 직관적이도록 AutoGluon이 음수로 보고한 값의 부호를 다시 양수로 되돌려 적었다.)
+평가지표는 기본값이 **WQL**(weighted quantile loss)이다. 분위수 0.1 ~ 0.9 각각에 대한 분위수 손실을 합해 실제 값의 크기로 나눈 것으로, 점 예측의 정확도와 예측구간의 보정을 함께 본다. 작을수록 좋고, AutoGluon은 표 자료에서처럼 부호를 바꿔 보고한다. (아래 표에서는 해석이 직관적이도록 AutoGluon이 음수로 보고한 값의 부호를 다시 양수로 되돌려 적었다.)
 
 | 모형 | 분할 1 시험 WQL | 분할 2 시험 WQL |
 |---|---|---|

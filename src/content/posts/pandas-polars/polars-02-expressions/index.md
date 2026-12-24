@@ -39,6 +39,8 @@ expr
 | `filter(...)` | 조건이 참인 행만 남긴다 | `pdf[조건]`, `pdf.query(...)` |
 | `group_by(...).agg(...)` | 그룹별로 표현식을 계산한다 | `pdf.groupby(...).agg(...)` (4편) |
 
+![표현식 하나를 select, with_columns, filter, group_by().agg에 넣었을 때 결과 표의 모양이 어떻게 달라지는지 보여 주는 그림](./figures/fig-pl-context.svg)
+
 ```python
 df.select(expr.alias("dep_delay_h")).head(3)
 ```

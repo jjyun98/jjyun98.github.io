@@ -51,6 +51,8 @@ ggplot(smaller, aes(x = carat)) +
 
 RStudio나 VS Code에서 Render(명령줄에서는 `quarto render report.qmd`)를 누르면 Quarto가 코드를 knitr로 실행해 결과를 넣은 마크다운을 만들고, pandoc이 이를 HTML이나 PDF로 바꾼다.
 
+![qmd 파일을 knitr가 실행해 결과가 든 md 파일을 만들고, pandoc이 이를 HTML, PDF, Word로 바꾸는 과정](./figures/fig-r4ds-quarto.svg)
+
 렌더는 **새 R 세션**에서 위에서 아래로 실행한다. 콘솔에서 미리 만들어 둔 변수에 기대면 렌더가 실패한다. 이것이 Quarto가 재현성을 보장하는 방식이다.
 
 ## 2. 청크 옵션

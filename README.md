@@ -17,6 +17,8 @@
 - 데이터 시각화 (Python)
 - 기계학습 활용 (Python)
 - R for Data Science (R)
+- pandas에서 polars로 (Python)
+- 현업 비즈니스 지표 총정리 (SQL)
 - 데이터 분석 환경 (R·Python·SQL)
 - 프로젝트 기록 (화장품 성분 분석)
 

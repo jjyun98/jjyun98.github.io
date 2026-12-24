@@ -136,6 +136,8 @@ shape: (3, 2)
 | NumPy 유니버설 함수 | 표현식 | `np.log(s)` | 빠르다 |
 | `pipe(f)` | DataFrame 전체 | `pipe(f)` | 함수에 따라 |
 
+![map_elements는 값마다 함수를 부르고 map_batches는 열 전체를 넘겨 함수를 한 번만 부르는 것을 비교한 그림](./figures/fig-pl-map.svg)
+
 ### 2.1 값 하나씩: map_elements
 
 반환 자료형(`return_dtype`)을 알려 주는 게 좋다. 안 주면 결과를 보고 추론하느라 느려지고, 지연 실행에서는 스키마를 알 수 없다.

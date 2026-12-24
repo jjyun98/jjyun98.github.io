@@ -24,7 +24,9 @@ title: About
 | [데이터 시각화](/series/데이터-시각화) | 전북대학교 최규빈 교수님 데이터시각화 강의 (2021) | Python |
 | [기계학습 활용](/series/기계학습-활용) | 전북대학교 최규빈 교수님 기계학습활용 강의 (2023) | Python (scikit-learn, AutoGluon) |
 | [R for Data Science](/series/r-for-data-science) | 『R for Data Science』 독학 실습 | R |
-| [데이터 분석 환경](/series/데이터-분석-환경) | 리눅스와 WSL2, 망분리 환경, 데이터 저장소 네이밍, 포터블 Python, Parquet 압축, CSV 줄바꿈, API 입문, uv 정리 | R, Python, SQL |
+| [pandas에서 polars로](/series/pandas에서-polars로) | pandas·polars 공식 문서 | Python |
+| [현업 비즈니스 지표 총정리](/series/현업-비즈니스-지표-총정리) | 『Lean Analytics』 등 | SQL |
+| [데이터 분석 환경](/series/데이터-분석-환경) | 리눅스와 WSL2, 망분리 환경, 데이터 저장소 네이밍, 포터블 Python, Parquet과 Arrow, CSV 줄바꿈, 데이터 타입, API 입문, Git, uv와 npm, Rust 정리 | R, Python, SQL |
 
 그 외에 [화장품 성분 분석 프로젝트](/posts/beauty) 같은 분석 프로젝트 기록도 남긴다.
 

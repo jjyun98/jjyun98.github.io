@@ -8,7 +8,7 @@ seriesOrder: 7
 tags: ['데이터 시각화', 'Python']
 ---
 
-[앞 글](/posts/dv-06-good-visualization)에서 미나드는 그림을 늘리는 대신 한 그림 안의 표현 수단을 늘렸다. 해들리 위컴(Hadley Wickham)은 이 생각을 체계로 만들었다. 그래프는 **데이터 + 맵핑 + 지옴 + 스탯 + 포지션 + 좌표계 + 면분할**의 조합이라는 것이다. R의 ggplot2가 이 문법을 구현했고, 파이썬에서는 plotnine이 같은 문법을 쓴다.
+[좋은 시각화란](/posts/dv-06-good-visualization)에서 미나드는 그림을 늘리는 대신 한 그림 안의 표현 수단을 늘렸다. 해들리 위컴(Hadley Wickham)은 이 생각을 체계로 만들었다. 그래프는 **데이터 + 맵핑 + 지옴 + 스탯 + 포지션 + 좌표계 + 면분할**의 조합이라는 것이다. R의 ggplot2가 이 문법을 구현했고, 파이썬에서는 plotnine이 같은 문법을 쓴다.
 
 ```python
 import numpy as np

@@ -422,7 +422,7 @@ pl.read_parquet("flights.parquet").shape
 | Arrow IPC/Feather | `read_feather` | `read_ipc`, `write_ipc`, `scan_ipc` |
 | 클라우드(S3 등) | `fsspec` 경유 | 경로에 `s3://` 그대로 |
 
-`scan_`으로 시작하는 함수는 파일을 바로 읽지 않고 **지연 실행 계획(LazyFrame)**을 만든다. 필요한 열과 행만 읽도록 최적화되므로 큰 파일일수록 차이가 크다. 6편에서 자세히 다룬다.
+`scan_`으로 시작하는 함수는 파일을 바로 읽지 않고 **지연 실행 계획(LazyFrame)을** 만든다. 필요한 열과 행만 읽도록 최적화되므로 큰 파일일수록 차이가 크다. 6편에서 자세히 다룬다.
 
 여러 파일을 한 번에 읽을 때 pandas는 반복문과 `concat`이 필요하지만 polars는 글롭 패턴을 받는다.
 
@@ -606,6 +606,8 @@ round(df.estimated_size("mb"), 1)
 ## 9. 인덱스가 없다는 것
 
 pandas의 인덱스는 행 이름표다. `loc`, `set_index`, `reset_index`, 정렬 맞춤(alignment)이 모두 인덱스에서 나온다. polars에는 이것이 없다. 행은 0부터 시작하는 위치뿐이다.
+
+![pandas는 행 순서가 달라도 같은 인덱스끼리 더하고, polars는 같은 위치의 행끼리 더하는 것을 비교한 그림](./figures/fig-pl-index.svg)
 
 :::compare
 ```python title="pandas"

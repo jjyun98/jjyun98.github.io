@@ -251,13 +251,7 @@ fig.update_layout(margin=dict(r=0, t=0, l=0, b=0))
 
 마우스를 올리면 시도 이름과 인구가 바로 뜬다. 강의 당시의 `choropleth_mapbox`는 plotly 6부터 MapLibre 기반의 `choropleth_map`으로 바뀌었다.
 
-## 정리
-
-- `folium.Map` 위에 `Marker`, `CircleMarker`, `HeatMap`, `HeatMapWithTime`을 `.add_to(m)`으로 올린다.
-- 코로플레스 맵은 GeoJSON과 데이터프레임을 key로 `merge`하는 것이다. 연결 경로는 `key_on='feature.properties...'`.
-- key는 유일해야 한다. 이름으로 연결하면 같은 이름의 다른 지역이 같은 색이 된다.
-
-## 시리즈를 마치며
+## 5. 시리즈 한눈에 보기
 
 열두 편에서 다룬 질문과 답을 모은다.
 
@@ -277,6 +271,12 @@ fig.update_layout(margin=dict(r=0, t=0, l=0, b=0))
 | 위치가 있는 자료는? | folium 히트맵, 코로플레스 맵 | 12 |
 
 공통된 흐름은 하나다. **표를 tidy하게 만들고, 변수를 시각 요소(위치, 색, 크기, 면)에 맵핑한다.** 도구는 matplotlib, plotnine, plotly, folium으로 바뀌어도 이 순서는 같다.
+
+## 정리
+
+- `folium.Map` 위에 `Marker`, `CircleMarker`, `HeatMap`, `HeatMapWithTime`을 `.add_to(m)`으로 올린다.
+- 코로플레스 맵은 GeoJSON과 데이터프레임을 key로 `merge`하는 것이다. 연결 경로는 `key_on='feature.properties...'`.
+- key는 유일해야 한다. 이름으로 연결하면 같은 이름의 다른 지역이 같은 색이 된다.
 
 ## 참고자료
 

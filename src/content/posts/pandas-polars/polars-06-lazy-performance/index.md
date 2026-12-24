@@ -8,7 +8,7 @@ seriesOrder: 6
 tags: ['데이터 전처리', 'Python']
 ---
 
-지금까지는 `pl.read_csv`로 읽은 DataFrame에 바로 연산을 거는 **즉시 실행(eager)** 방식만 썼다. pandas와 같은 방식이다. polars의 진짜 장점은 **지연 실행(lazy)**에 있다. 계산을 곧바로 하지 않고 계획만 쌓아 두었다가, 끝에서 계획 전체를 최적화한 뒤 한 번에 실행한다. pandas에는 없는 기능이라 이 글은 polars 위주로 진행하고, 마지막에 1천만 행 데이터로 둘의 속도를 잰다. 시간은 Apple M1 Pro(8코어, 16GB)에서 잰 값이라 PC마다 다르다.
+지금까지는 `pl.read_csv`로 읽은 DataFrame에 바로 연산을 거는 **즉시 실행(eager)** 방식만 썼다. pandas와 같은 방식이다. polars의 진짜 장점은 **지연 실행(lazy)에** 있다. 계산을 곧바로 하지 않고 계획만 쌓아 두었다가, 끝에서 계획 전체를 최적화한 뒤 한 번에 실행한다. pandas에는 없는 기능이라 이 글은 polars 위주로 진행하고, 마지막에 1천만 행 데이터로 둘의 속도를 잰다. 시간은 Apple M1 Pro(8코어, 16GB)에서 잰 값이라 PC마다 다르다.
 
 ```python
 import pandas as pd
@@ -99,6 +99,8 @@ SORT BY [col("dep_delay")]
 
 - **프로젝션 푸시다운**: `PROJECT */19 COLUMNS`가 `PROJECT 3/19 COLUMNS`로 바뀌었다. 질의에 필요한 `origin`, `carrier`, `dep_delay`만 읽는다.
 - **프레디킷 푸시다운**: 따로 있던 `FILTER`가 사라지고 `SELECTION`으로 스캔 안에 들어갔다. 파일을 읽는 단계에서 거른다. Parquet은 행 그룹마다 최솟값·최댓값 통계를 갖고 있어서 조건에 안 맞는 행 그룹은 아예 건너뛴다.
+
+![최적화 전에는 19개 열을 모두 스캔한 뒤 거르고, 최적화 후에는 3개 열과 JFK 행만 스캔하는 실행 계획 비교](./figures/fig-pl-pushdown.svg)
 
 그 밖에도 앞 n행만 필요하면 그만큼만 읽는 **슬라이스 푸시다운**, 같은 하위 표현식을 한 번만 계산하는 **공통 부분식 제거**, 조인 순서 조정 등이 자동으로 적용된다. CSV에 `head`를 건 계획을 보자.
 

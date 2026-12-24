@@ -252,6 +252,8 @@ shape: (6, 2)
 
 항공편 출발 시각에 날씨를 붙이고 싶은데 날씨 기록 시각이 정확히 같지 않을 수 있다. 이럴 때 "출발 시각 이전의 가장 최근 기록"을 붙이는 것이 asof 조인이다. pandas의 `merge_asof`와 같고, 두 표 모두 시각 순으로 정렬돼 있어야 한다.
 
+![05:40 항공편은 05:00 기록, 06:30 항공편은 06:00 기록에 붙고, 08:30 항공편은 가장 가까운 이전 기록이 2시간 30분 전이라 허용 범위를 넘어 null이 되는 asof 조인](./figures/fig-pl-asof.svg)
+
 :::compare
 ```python title="pandas"
 pa = pdf[["origin", "time_hour", "flight"]].sort_values("time_hour")

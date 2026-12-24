@@ -8,7 +8,7 @@ seriesOrder: 5
 tags: ['기계학습', '회귀분석', 'Python']
 ---
 
-**릿지**(ridge)와 **라쏘**(lasso)는 최소제곱 목적함수에 계수 크기에 대한 벌점을 더한 회귀다. 릿지는 계수 제곱합(L2 노름), 라쏘는 계수 절댓값 합(L1 노름)에 벌점을 준다. [앞 글](/posts/ml-04-overfitting-collinearity)에서 유사 토익 500개가 있으면 "계수 합 0.01을 501개에 나누는 방법"이 무수히 많아 계수가 제멋대로가 되었다. 벌점은 그중 하나를 고르는 규칙이다. 추정량의 성질과 유도는 [데이터 마이닝 - 변수선택과 정규화: Ridge, Lasso, PCR](/posts/dm-regularization)과 [회귀분석 - 능형회귀, 라쏘, 슈타인 축소추정](/posts/reg-11-ridge-lasso-stein)에 있고, 이 글은 같은 자료에서 둘이 어떻게 다르게 행동하는지를 본다.
+**릿지**(ridge)와 **라쏘**(lasso)는 최소제곱 목적함수에 계수 크기에 대한 벌점을 더한 회귀다. 릿지는 계수 제곱합(L2 노름), 라쏘는 계수 절댓값 합(L1 노름)에 벌점을 준다. [과적합과 다중공선성](/posts/ml-04-overfitting-collinearity)에서 유사 토익 500개가 있으면 "계수 합 0.01을 501개에 나누는 방법"이 무수히 많아 계수가 제멋대로가 되었다. 벌점은 그중 하나를 고르는 규칙이다. 추정량의 성질과 유도는 [데이터 마이닝 - 변수선택과 정규화: Ridge, Lasso, PCR](/posts/dm-regularization)과 [회귀분석 - 능형회귀, 라쏘, 슈타인 축소추정](/posts/reg-11-ridge-lasso-stein)에 있고, 이 글은 같은 자료에서 둘이 어떻게 다르게 행동하는지를 본다.
 
 ## 두 가지 규칙
 
@@ -32,7 +32,7 @@ $x_1 \approx x_2$이고 $\beta_1 + \beta_2 = c$로 정해져 있을 때 $\beta_1
 
 ## 릿지
 
-(강의 예제) [앞 글](/posts/ml-04-overfitting-collinearity)의 자료를 그대로 쓴다. 학습 350명, 설명변수 502개(gpa, toeic, toeic0~toeic499), 참 계수는 gpa 1.0, toeic 0.01.
+(강의 예제) [과적합과 다중공선성](/posts/ml-04-overfitting-collinearity)의 자료를 그대로 쓴다. 학습 350명, 설명변수 502개(gpa, toeic, toeic0~toeic499), 참 계수는 gpa 1.0, toeic 0.01.
 
 ```python
 predictr = sklearn.linear_model.Ridge(alpha=5e8)
@@ -142,7 +142,7 @@ predictr.C_, predictr.coef_     # [0.1], [[0.0026, 1.414, 0, 0, 0]]
 | 유리한 상황 | $p \ll n$, 공선성 없음 | 많은 변수가 조금씩 기여 | 소수의 변수만 기여 |
 | 표준화 | 결과에 영향 없음 | 필요 | 필요 |
 
-릿지의 해에서 $\alpha I$를 더하면 $\mathbf X^\top\mathbf X$의 0에 가까운 고윳값이 $\alpha$만큼 커져 역행렬이 안정된다. [앞 글](/posts/ml-04-overfitting-collinearity)에서 본 계수 분산 폭발을 직접 막는 장치다. 둘을 섞은 엘라스틱넷(`ElasticNet`, 벌점 $\alpha(\rho\|\beta\|_1 + \tfrac{1-\rho}{2}\|\beta\|_2^2)$)은 공선 변수들을 무리로 남기면서 선택도 한다.
+릿지의 해에서 $\alpha I$를 더하면 $\mathbf X^\top\mathbf X$의 0에 가까운 고윳값이 $\alpha$만큼 커져 역행렬이 안정된다. [과적합과 다중공선성](/posts/ml-04-overfitting-collinearity)에서 본 계수 분산 폭발을 직접 막는 장치다. 둘을 섞은 엘라스틱넷(`ElasticNet`, 벌점 $\alpha(\rho\|\beta\|_1 + \tfrac{1-\rho}{2}\|\beta\|_2^2)$)은 공선 변수들을 무리로 남기면서 선택도 한다.
 
 ## 정리
 

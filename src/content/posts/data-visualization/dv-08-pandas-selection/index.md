@@ -8,7 +8,7 @@ seriesOrder: 8
 tags: ['데이터 시각화', '데이터 전처리', 'Python']
 ---
 
-[앞 글](/posts/dv-07-grammar-of-graphics)의 plotnine은 데이터프레임을 받아 그린다. 원하는 그림을 그리려면 먼저 원하는 행과 열을 꺼낼 수 있어야 한다. 이 글은 판다스에서 열과 행을 고르는 방법을 정리하고, FIFA22 선수 자료로 고른 결과를 시각화한다.
+[그래프 레이어 문법: plotnine](/posts/dv-07-grammar-of-graphics)의 plotnine은 데이터프레임을 받아 그린다. 원하는 그림을 그리려면 먼저 원하는 행과 열을 꺼낼 수 있어야 한다. 이 글은 판다스에서 열과 행을 고르는 방법을 정리하고, FIFA22 선수 자료로 고른 결과를 시각화한다.
 
 ```python
 import numpy as np

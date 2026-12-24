@@ -60,6 +60,8 @@ df
 
 리스트 열을 펴는 함수는 두 가지다. 원소에 **이름이 있으면** 이름마다 열을 만드는 `unnest_wider()`를, **이름이 없으면** 원소마다 행을 만드는 `unnest_longer()`를 쓴다.
 
+![unnest_wider는 이름마다 열을 만들고, unnest_longer는 원소마다 행을 만드는 것을 비교한 그림](./figures/fig-r4ds-unnest.svg)
+
 ```r
 df |> unnest_wider(info)
 ```

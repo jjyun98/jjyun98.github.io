@@ -290,6 +290,8 @@ shape: (3, 2)
 
 pandas의 `groupby(...).transform(...)`은 그룹별로 계산한 값을 **원래 행 수 그대로** 돌려준다. polars에서는 아무 표현식 뒤에 `.over(그룹)`을 붙인다. SQL의 `OVER (PARTITION BY ...)`와 같은 개념이다.
 
+![4행짜리 표에 group_by와 agg를 쓰면 그룹마다 한 행으로 줄고, over를 쓰면 4행이 그대로 남고 그룹 평균 열이 붙는다](./figures/fig-pl-agg-over.svg)
+
 ### 3.1 그룹 평균과의 차이, 그룹 내 비율
 
 :::compare

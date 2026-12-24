@@ -8,7 +8,7 @@ seriesOrder: 3
 tags: ['기계학습', '데이터 전처리', 'Python']
 ---
 
-**결측치 대체**(imputation)는 비어 있는 값을 그럴듯한 값으로 채우는 일이고, **스케일링**(scaling)은 단위가 다른 변수들을 같은 범위로 맞추는 일이다. 둘 다 [앞 글](/posts/ml-02-linear-logistic)에서 본 "fit이 실패한다", "계수를 비교할 수 없다"는 문제에서 출발한다. 그리고 둘 다 sklearn에서 `fit`/`transform`을 가진 변환기(transformer)로 구현되어 있어서, 학습 자료와 시험 자료를 다루는 규칙이 같다.
+**결측치 대체**(imputation)는 비어 있는 값을 그럴듯한 값으로 채우는 일이고, **스케일링**(scaling)은 단위가 다른 변수들을 같은 범위로 맞추는 일이다. 둘 다 [선형회귀와 로지스틱 회귀](/posts/ml-02-linear-logistic)에서 본 "fit이 실패한다", "계수를 비교할 수 없다"는 문제에서 출발한다. 그리고 둘 다 sklearn에서 `fit`/`transform`을 가진 변환기(transformer)로 구현되어 있어서, 학습 자료와 시험 자료를 다루는 규칙이 같다.
 
 ## 결측치 파악
 
@@ -68,7 +68,7 @@ df[cat] = SimpleImputer(strategy='most_frequent').fit_transform(df[cat])
 
 ### 타이타닉에 적용
 
-[앞 글](/posts/ml-02-linear-logistic)에서 결측 때문에 뺐던 `Age`, `Embarked`와 `Fare`를 채워서 넣는다. `Cabin`은 77%가 비어 있어 채우는 것이 무의미하므로 뺀다.
+[선형회귀와 로지스틱 회귀](/posts/ml-02-linear-logistic)에서 결측 때문에 뺐던 `Age`, `Embarked`와 `Fare`를 채워서 넣는다. `Cabin`은 77%가 비어 있어 채우는 것이 무의미하므로 뺀다.
 
 ```python
 num_imp = SimpleImputer(strategy='mean').fit(tr[['Age', 'Fare']])
@@ -87,7 +87,7 @@ cat_imp = SimpleImputer(strategy='most_frequent').fit(tr[['Embarked']])
 
 ### 왜 맞추는가
 
-[앞 글](/posts/ml-02-linear-logistic)의 취업 예측에서 계수는 토익 0.0057, 학점 2.47이었다. 토익의 범위는 0~990, 학점은 0~4.5라서 계수 크기로 무엇이 중요한지 말할 수 없다. 두 변수를 같은 범위로 맞추고 다시 적합하면 비교할 수 있다.
+[선형회귀와 로지스틱 회귀](/posts/ml-02-linear-logistic)의 취업 예측에서 계수는 토익 0.0057, 학점 2.47이었다. 토익의 범위는 0~990, 학점은 0~4.5라서 계수 크기로 무엇이 중요한지 말할 수 없다. 두 변수를 같은 범위로 맞추고 다시 적합하면 비교할 수 있다.
 
 | 변환 | toeic 계수 | gpa 계수 | 정확도 |
 |---|---|---|---|

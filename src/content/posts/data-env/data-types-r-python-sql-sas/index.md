@@ -271,7 +271,7 @@ Int64 [1, 2, <NA>]
 str
 ```
 
-pandas 3.0부터 문자열 열의 기본 dtype은 `object`가 아니라 **`str`**이다. pandas 2.x 이전 코드나 글에서 문자열 열이 `object`로 나오는 것은 이 때문이다.
+pandas 3.0부터 문자열 열의 기본 dtype은 `object`가 아니라 `str`이다. pandas 2.x 이전 코드나 글에서 문자열 열이 `object`로 나오는 것은 이 때문이다.
 
 CSV를 그냥 읽으면 R의 `read.csv()`와 같은 일이 생긴다.
 
@@ -570,6 +570,8 @@ run;
 | R `Date`, DuckDB, Unix 시각 | 1970-01-01 | 20796 |
 | SAS | 1960-01-01 | 24449 |
 | Excel(Windows) | 1899-12-30 | 46365 |
+
+![2026-12-09까지의 일수를 Excel은 1899-12-30부터 46,365일, SAS는 1960-01-01부터 24,449일, R과 DuckDB는 1970-01-01부터 20,796일로 세는 시간축](./figures/fig-date-origin.svg)
 
 ```r
 as.numeric(as.Date("1970-01-01") - as.Date("1960-01-01"))

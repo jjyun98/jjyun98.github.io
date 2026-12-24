@@ -51,7 +51,7 @@ $f(i) = I(i = j)$로 두면 좌변은 상태 $j$의 방문 비율 $\bar\pi_j$, �
 | 비주기성 | 해당 없음 | **불필요** |
 | 결론 | 시간평균 → 기대값 | 시간평균 → 정상분포에서의 기대값 |
 
-조건 칸에 비주기성이 없다는 점이 중요하다. 앞 글의 수렴 정리는 특정 시점의 분포가 수렴하는 것($\boldsymbol\mu^\top\mathbf P^t \to \boldsymbol\pi^\top$)을 보장하므로 비주기성이 필요하지만, 에르고딕 정리는 한 경로의 **시간평균**이 수렴하는 것을 보장하므로 비주기성이 필요 없다. MCMC에서 체인을 길게 돌려 표본평균으로 기댓값을 추정할 때 정당성을 주는 핵심 근거가 바로 이 에르고딕 정리다.
+조건 칸에 비주기성이 없다는 점이 중요하다. [에르고딕 정리 글](/posts/sp-05-irreducible-aperiodic-ergodic)의 수렴 정리는 특정 시점의 분포가 수렴하는 것($\boldsymbol\mu^\top\mathbf P^t \to \boldsymbol\pi^\top$)을 보장하므로 비주기성이 필요하지만, 에르고딕 정리는 한 경로의 **시간평균**이 수렴하는 것을 보장하므로 비주기성이 필요 없다. MCMC에서 체인을 길게 돌려 표본평균으로 기댓값을 추정할 때 정당성을 주는 핵심 근거가 바로 이 에르고딕 정리다.
 
 ### 모의실험: 네 체인에서 20개 경로의 시간평균
 
@@ -84,7 +84,7 @@ run = np.cumsum(x == 0) / np.arange(1, 2001)    # 시간평균의 궤적
 
 > **정의.** 유한 상태 HMC에서 $\lim_{t\to\infty}\mathbf P^t = \mathbf P^\star$가 존재하고 $\mathbf P^\star$의 모든 행이 같으면, 그 행 $\mathbf p_\star^\top$를 **극한분포**라고 한다.
 
-극한분포는 정의상 많아야 하나다. 그리고 존재한다면 정상분포다. $\mathbf P^{t+1} = \mathbf P^t\mathbf P$의 양변에 극한을 취하면 $\mathbf P^\star = \mathbf P^\star\mathbf P$이고, 한 행만 읽으면 $\mathbf p_\star^\top\mathbf P = \mathbf p_\star^\top$이기 때문이다. 그래서 $\mathbf P^t$가 같은 행을 갖는 행렬로 수렴하는 것을 확인했다면 아무 행이나 정상분포로 써도 된다. 앞 글에서 거듭제곱으로 정상분포를 구한 방법의 근거가 이것이다.
+극한분포는 정의상 많아야 하나다. 그리고 존재한다면 정상분포다. $\mathbf P^{t+1} = \mathbf P^t\mathbf P$의 양변에 극한을 취하면 $\mathbf P^\star = \mathbf P^\star\mathbf P$이고, 한 행만 읽으면 $\mathbf p_\star^\top\mathbf P = \mathbf p_\star^\top$이기 때문이다. 그래서 $\mathbf P^t$가 같은 행을 갖는 행렬로 수렴하는 것을 확인했다면 아무 행이나 정상분포로 써도 된다. 전이행렬의 거듭제곱으로 정상분포를 구한 방법의 근거가 이것이다.
 
 > **정리.** 유한 상태 HMC가 기약이고 비주기이면 극한분포가 존재하고, 정상분포와 같다.
 

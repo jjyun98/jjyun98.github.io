@@ -304,4 +304,4 @@ base 그래픽은 그림을 바로 그리고 끝나며 객체를 남기지 않�
 
 ## 참고자료
 
-- [R for Data Science (2e) - A field guide to base R](https://r4ds.hadley.nz/base-r)
+- [R for Data Science (2e) - A field guide to base R](https://r4ds.hadley.nz/base-R)

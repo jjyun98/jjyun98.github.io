@@ -140,6 +140,8 @@ Hello from sales-report!
 | 운영체제 | 무관 | 한 파일에 Windows, macOS, Linux 경우를 모두 담는다 |
 | Git | 올린다 | **올린다** |
 
+![pyproject.toml의 허용 범위로 uv.lock을 만들고, uv sync가 Windows, macOS, Linux에 같은 버전의 .venv를 만드는 흐름](./figures/fig-uv-lock.svg)
+
 `requirements.txt`를 `pip freeze`로 만들면 그 PC의 운영체제와 파이썬 버전에서 설치된 결과만 남는다. `uv.lock`은 처음부터 모든 플랫폼을 고려해 계산하므로, Windows 동료와 Linux 서버가 같은 잠금 파일을 쓸 수 있다. 위 예시의 잠금 파일은 330줄이고, 맨 앞에 플랫폼과 파이썬 버전별 분기(`resolution-markers`)가 적혀 있다.
 
 Git에 올릴 것과 올리지 않을 것은 다음과 같다.

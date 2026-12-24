@@ -116,6 +116,8 @@ sentences |> str_subset(noun) |> head(5) |> str_match(noun)
 
 `str_match()`는 전체 일치와 각 그룹을 행렬 열로 돌려준다. 데이터 프레임 열이라면 `separate_wider_regex()`가 더 편하다.
 
+![정규표현식 (a|the) ([^ ]+)가 문장에서 the smooth와 일치하고, 그룹 1은 the, 그룹 2는 smooth를 잡는 그림](./figures/fig-r4ds-regex-group.svg)
+
 ```r
 tibble(sentence = sentences) |>
   filter(str_detect(sentence, "\\b(a|the) ")) |>

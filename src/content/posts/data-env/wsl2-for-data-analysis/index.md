@@ -8,7 +8,7 @@ seriesOrder: 2
 tags: ['데이터 엔지니어링']
 ---
 
-Airflow, Spark, Kafka 같은 데이터 도구는 Windows를 공식 지원하지 않거나 지원이 제한적이다. 예전에는 VMware, VirtualBox로 가상 머신을 띄우거나 듀얼 부팅을 했지만, 지금은 Microsoft가 제공하는 **WSL2(Windows Subsystem for Linux 2)로** Windows 안에서 리눅스를 쓴다. 리눅스와 격리 환경의 기본 개념은 [앞 글](/posts/linux-for-data-analysts)에 있다.
+Airflow, Spark, Kafka 같은 데이터 도구는 Windows를 공식 지원하지 않거나 지원이 제한적이다. 예전에는 VMware, VirtualBox로 가상 머신을 띄우거나 듀얼 부팅을 했지만, 지금은 Microsoft가 제공하는 **WSL2(Windows Subsystem for Linux 2)로** Windows 안에서 리눅스를 쓴다. 리눅스와 격리 환경의 기본 개념은 [데이터 분석가를 위한 리눅스: 왜 쓰는가와 격리 환경 세 가지](/posts/linux-for-data-analysts)에 있다.
 
 ## 1. WSL2란
 

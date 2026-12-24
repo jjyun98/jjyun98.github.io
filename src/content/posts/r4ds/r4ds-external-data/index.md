@@ -152,6 +152,8 @@ ORDER BY delay DESC
 
 `show_query()`로 번역된 SQL을 볼 수 있다. 이 시점까지 데이터베이스는 아무것도 계산하지 않았다. dbplyr는 **게으르게** 동작해서, 결과를 출력하거나 `collect()`를 부를 때 쿼리를 보낸다.
 
+![dplyr 코드가 collect()를 부를 때 SQL로 번역되어 데이터베이스에서 실행되고, 작은 집계 결과만 R의 tibble로 돌아오는 흐름](./figures/fig-r4ds-dbplyr.svg)
+
 ```r
 delay_db |>
   left_join(tbl(con, "airlines"), join_by(carrier)) |>
