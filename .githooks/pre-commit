@@ -1,0 +1,10 @@
+#!/bin/sh
+# 커밋하려는 내용에 API 키나 비밀번호가 있으면 커밋을 막는다
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks가 없어 비밀 키 검사를 할 수 없습니다. 설치: winget install gitleaks (macOS: brew install gitleaks)" >&2
+  exit 1
+fi
+if ! gitleaks git --pre-commit --staged --redact --no-banner --verbose; then
+  echo "비밀 키로 보이는 값이 있어 커밋을 중단했습니다. 값을 YOUR_API_KEY 같은 자리표시자나 환경 변수로 바꾸세요." >&2
+  exit 1
+fi

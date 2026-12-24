@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "prepare": "git config core.hooksPath .githooks || exit 0",
     "postinstall": "patch-package",
     "postbuild": "node scripts/check-built-posts.mjs && pagefind --site dist",
     "preview": "astro preview",

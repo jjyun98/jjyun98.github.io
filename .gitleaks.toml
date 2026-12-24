@@ -1,0 +1,24 @@
+# gitleaks 설정: 기본 규칙에 국내 공공 API 키 규칙을 더한다
+title = "jjyun98.github.io"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "data-go-kr-service-key"
+description = "공공데이터포털 인증키"
+regex = '''(?i)(?:service[_-]?key|인증\s*키|서비스\s*키)["'`\]\s]*[:=]?\s*["'`]?([A-Za-z0-9+/%]{40,}={0,2})'''
+secretGroup = 1
+entropy = 3
+keywords = ["servicekey", "service_key", "service-key", "인증키", "인증 키", "서비스키", "서비스 키"]
+
+[[rules]]
+id = "seoul-openapi-key"
+description = "서울 열린데이터광장 인증키 (URL 경로에 들어간 경우)"
+regex = '''openapi\.seoul\.go\.kr:8088/([A-Za-z0-9]{20,})'''
+secretGroup = 1
+keywords = ["openapi.seoul.go.kr"]
+
+[[allowlists]]
+description = "옛 Jekyll 테마 예제의 공개용 키 (reCAPTCHA siteKey, Algolia 검색 전용 키)"
+paths = ['''^docs/_config(\.travis)?\.yml$''', '''^staticfile\.yml$''', '''^test/_config\.yml$''']

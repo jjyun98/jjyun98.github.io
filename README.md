@@ -31,6 +31,11 @@
 - R 코드 결과 이미지는 `./images/`에 저장
 - 로고 원본: `src/assets/logo/*.excalidraw`
 
+## 비밀 키 검사
+
+- 공개 저장소라 API 키를 본문이나 코드에 적지 않는다. 예제에는 `YOUR_API_KEY` 같은 자리표시자를 쓴다
+- 커밋할 때 `.githooks/pre-commit`이, 배포 전에 GitHub Actions가 [gitleaks](https://github.com/gitleaks/gitleaks)로 검사한다. `npm install`을 하면 훅이 켜지며, gitleaks는 따로 설치해야 한다 (`winget install gitleaks`)
+
 ## 기술 스택
 
 - [Astro](https://astro.build/)
