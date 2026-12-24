@@ -143,6 +143,8 @@ export interface ThemesConfig {
   default: BundledShikiTheme | 'auto'
   mode: 'single' | 'light-dark-auto' | 'select'
   include: BundledShikiTheme[]
+  /** 코드 블록에 쓰는 테마. 사이트 테마가 밝으면 light, 어두우면 dark */
+  code: { light: BundledShikiTheme; dark: BundledShikiTheme }
   overrides?: ThemeOverrides
 }
 

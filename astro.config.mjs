@@ -6,7 +6,7 @@ import mdx from '@astrojs/mdx'
 import mermaid from 'astro-mermaid' // 1. Mermaid 임포트 추가
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
-import expressiveCode from 'astro-expressive-code'
+import expressiveCode, { loadShikiTheme } from 'astro-expressive-code'
 import siteConfig from './src/site.config'
 import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers'
 import remarkDescription from './src/plugins/remark-description' /* Add description to frontmatter */
@@ -26,10 +26,25 @@ import rehypeKatex from 'rehype-katex' /* again, for latex math support */
 import remarkGemoji from './src/plugins/remark-gemoji' /* for shortcode emoji support */
 import rehypePixelated from './src/plugins/rehype-pixelated' /* Custom plugin to handle pixelated images */
 import rehypeMathHeadings from './src/plugins/rehype-math-headings' /* TOC에 수식 구분자 유지 */
+import rehypeInternalLinks from './src/plugins/rehype-internal-links' /* 사이트 안 링크 끝에 / 추가 */
 import remarkCompare from './src/plugins/remark-compare' /* :::compare 좌우 코드 비교 */
 import rehypeTableWrapper from './src/plugins/rehype-table-wrapper' /* 모바일 표 가로 스크롤 래퍼 */
 import { pluginLanguageLabel } from './src/plugins/ec-language-label' /* 코드 블록 언어 표기 */
 import sasGrammar from './src/plugins/sas.tmLanguage.json' /* Shiki 내장 SAS 문법은 주석만 칠해서 직접 정의 */
+
+// 사이트 테마를 밝은 것과 어두운 것으로 나눈다. 코드 블록은 테마 이름 대신 이 구분을 따른다.
+const siteThemes = await Promise.all(
+  siteConfig.themes.include.map(async (name) => ({
+    name,
+    type: (await loadShikiTheme(name)).type,
+  })),
+)
+/** @param {'light' | 'dark'} type */
+const siteThemeSelector = (type) =>
+  `:is(${siteThemes
+    .filter((theme) => theme.type === type)
+    .map((theme) => `[data-theme='${theme.name}']`)
+    .join(',')})`
 
 // https://astro.build/config
 export default defineConfig({
@@ -64,6 +79,7 @@ export default defineConfig({
           target: '_blank',
         },
       ],
+      [rehypeInternalLinks, { trailingSlashes: siteConfig.trailingSlashes }],
       rehypeUnwrapImages,
       rehypePixelated,
       rehypeTableWrapper,
@@ -82,7 +98,8 @@ export default defineConfig({
     }), // 2. Mermaid 인테그레이션 추가
     sitemap(),
     expressiveCode({
-      themes: siteConfig.themes.include,
+      themes: [siteConfig.themes.code.light, siteConfig.themes.code.dark],
+      themeCssSelector: (theme) => siteThemeSelector(theme.type),
       useDarkModeMediaQuery: false,
       defaultProps: {
         showLineNumbers: false,

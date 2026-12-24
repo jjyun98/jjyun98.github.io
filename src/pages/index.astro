@@ -30,6 +30,7 @@ const postsHaveSeries = sortedPosts.some((post) => post.data.series)
 ---
 
 <Layout>
+  <h1 class="sr-only">{siteConfig.title}</h1>
   {
     HomeContent && (
       <HomeBanner avatarImage={homeAvatarImage} githubCalendar={homeGithubCalendar}>
@@ -63,7 +64,7 @@ const postsHaveSeries = sortedPosts.some((post) => post.data.series)
           .map((post) => (
             <PostPreview post={post} />
           ))}
-        <Pagination nextLink="/posts" nextText="Archive" />
+        <Pagination nextLink="/posts/" nextText="Archive" />
       </section>
     )
   }

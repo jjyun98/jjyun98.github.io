@@ -43,8 +43,9 @@ const config: SiteConfig = {
   pageSize: 6,
   // Whether Astro should resolve trailing slashes in URLs or not.
   // This value is used in the astro.config.mjs file and in the "Search" component to make sure pagefind links match this setting.
-  // It is not recommended to change this, since most links existing in the site currently do not have trailing slashes.
-  trailingSlashes: false,
+  // GitHub Pages는 /posts/x를 /posts/x/로 301 리다이렉트하므로 실제 주소와 같게 true로 둔다.
+  // 본문 링크는 슬래시 없이 써도 rehype-internal-links가 붙여 준다.
+  trailingSlashes: true,
   // The navigation links to display in the header.
   navLinks: [
     {
@@ -53,11 +54,11 @@ const config: SiteConfig = {
     },
     {
       name: 'About',
-      url: '/about',
+      url: '/about/',
     },
     {
       name: 'Archive',
-      url: '/posts',
+      url: '/posts/',
     },
     {
       name: 'GitHub',
@@ -142,6 +143,9 @@ const config: SiteConfig = {
       'vitesse-dark',
       'vitesse-light',
     ],
+    // 코드 블록 색은 밝은 테마용, 어두운 테마용 두 가지만 쓴다.
+    // include를 그대로 쓰면 모든 코드 토큰에 테마 수만큼 색이 붙어 글 하나가 3MB 가까이 커진다.
+    code: { light: 'github-light-default', dark: 'github-dark-default' },
     // Optional overrides for specific themes to customize colors.
     // Their values can be either a literal color (hex, rgb, hsl) or another theme key.
     // See themeKeys list in src/types.ts for available keys to override and reference.

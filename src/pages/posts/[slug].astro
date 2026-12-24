@@ -15,7 +15,7 @@ import PostInfo from '~/components/PostInfo.astro'
 import ScrollUpButton from '~/components/ScrollUpButton.astro'
 import type { Collation } from '~/types'
 import ChevronsRight from '~/icons/chevrons-right.svg'
-import { getPostSequenceContext } from '~/utils'
+import { getPostSequenceContext, postUrl } from '~/utils'
 
 export const getStaticPaths = (async () => {
   const posts = await getSortedPosts()
@@ -117,7 +117,7 @@ if (postData.tags && postData.tags.length > 0) {
   {
     nextPostInSeries && (
       <a
-        href={`/posts/${nextPostInSeries.id}`}
+        href={postUrl(nextPostInSeries.id)}
         class="button justify-center -mt-8 mb-8 !whitespace-normal text-center flex gap-2 sm:gap-3 items-center"
       >
         <span>Next: {nextPostInSeries.data.title}</span>

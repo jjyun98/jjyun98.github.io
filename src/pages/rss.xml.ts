@@ -1,10 +1,7 @@
 import rss from '@astrojs/rss'
 import siteConfig from '~/site.config'
 import type { AstroGlobal } from 'astro'
-import { getSortedPosts } from '~/utils'
-import sanitizeHtml from 'sanitize-html'
-import MarkdownIt from 'markdown-it'
-const parser = new MarkdownIt()
+import { getSortedPosts, postUrl } from '~/utils'
 
 // https://docs.astro.build/en/recipes/rss/
 export async function GET(_context: AstroGlobal) {
@@ -14,7 +11,8 @@ export async function GET(_context: AstroGlobal) {
     )
     return
   }
-  const posts = await getSortedPosts()
+  // 본문은 수식과 상대 경로 그림이 리더에서 깨지므로 설명만 싣는다. 최신 글이 먼저 온다.
+  const posts = (await getSortedPosts()).reverse()
   return rss({
     stylesheet: '/rss.xsl',
     title: siteConfig.title,
@@ -25,11 +23,8 @@ export async function GET(_context: AstroGlobal) {
       pubDate: post.data.published,
       description: post.data.description,
       author: post.data.author || siteConfig.author,
-      link: `/posts/${post.id}`,
-      content: sanitizeHtml(parser.render(post.body || ''), {
-        allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img']),
-      }),
+      link: postUrl(post.id),
     })),
-    trailingSlash: false,
+    trailingSlash: siteConfig.trailingSlashes,
   })
 }

@@ -15,6 +15,17 @@ import {
 import { getCollection, type CollectionEntry } from 'astro:content'
 import Color from 'color'
 import { slug } from 'github-slugger'
+import siteConfig from '~/site.config'
+
+/** 사이트 안 페이지 주소를 trailingSlashes 설정에 맞춘다 */
+export function withSlash(path: string) {
+  const bare = path.replace(/\/+$/, '')
+  return siteConfig.trailingSlashes || bare === '' ? `${bare}/` : bare
+}
+
+export function postUrl(id: string) {
+  return withSlash(`/posts/${id}`)
+}
 
 export function dateString(date: Date) {
   return date.toISOString().split('T')[0]
@@ -265,7 +276,7 @@ abstract class PostsCollationGroup implements CollationGroup<'posts'> {
       this.collations.push({
         title: collationTitle,
         titleSlug: collationTitleSlug,
-        url: `${this.url}/${encodeURIComponent(collationTitleSlug)}`,
+        url: withSlash(`${this.url}/${encodeURIComponent(collationTitleSlug)}`),
         entries: [item],
       })
     }

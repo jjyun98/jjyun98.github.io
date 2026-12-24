@@ -5,7 +5,7 @@ import Footer from '~/components/Footer.astro'
 import LightDarkAutoThemeLoader from '~/components/LightDarkAutoThemeLoader.astro'
 import SelectThemeLoader from '~/components/SelectThemeLoader.astro'
 import siteConfig from '~/site.config'
-import { pick, resolveThemeColorStyles } from '~/utils'
+import { pick, resolveThemeColorStyles, withSlash } from '~/utils'
 import crypto from 'crypto'
 import Color from 'color'
 
@@ -18,15 +18,15 @@ interface Props {
 }
 
 const { title, description, tags, author, published } = Astro.props
-const pageUrl = new URL(Astro.url.pathname, Astro.site).href.replace(/\/$/, '') // Remove trailing slash for consistency
-const pageType = Astro.url.pathname.startsWith('/posts') ? 'article' : 'website'
+const pageUrl = new URL(withSlash(Astro.url.pathname), Astro.site).href
+const pageType = published ? 'article' : 'website' // Archive(/posts/)는 글이 아니다
 const pageTitle = title ? `${title} - ${siteConfig.title}` : siteConfig.title
 const pageDescription = description || siteConfig.description
 const pageAuthor = author || siteConfig.author
 const pageImage =
   pageType === 'article'
     ? Astro.url.origin +
-      Astro.url.pathname.replace(/\/posts\//, '/social-cards/') +
+      Astro.url.pathname.replace(/\/$/, '').replace(/^\/posts\//, '/social-cards/') +
       '.png'
     : `${Astro.url.origin}/social-cards/__default.png`
 const pageKeywords = [
